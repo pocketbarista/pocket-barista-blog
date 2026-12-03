@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#3C2415" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Quản Trị Barista" />
+<title>Quản Trị Pocket Barista — AntiNHT</title>
+<style>
+  :root {
+    --bg:#FAF6F1; --card:#FFFFFF; --espresso:#3C2415; --caramel:#A46334;
+    --cream:#EFE6DC; --border:#E2D5C7; --muted:#6E5D53; --ok:#2E7D32; --danger:#C62828;
+  }
+  * { box-sizing:border-box; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--espresso); padding-bottom:84px; }
+  header {
+    position:sticky; top:0; z-index:20; background:var(--espresso); color:#fff;
+    padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  }
+  header h1 { margin:0; font-size:16px; font-weight:700; }
+  .token-btn {
+    background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.28);
+    border-radius:50px; padding:6px 12px; font-size:12px; font-weight:600; cursor:pointer;
+  }
+  .tabs {
+    display:grid; grid-template-columns:repeat(3,1fr); background:var(--card);
+    border-bottom:1px solid var(--border); position:sticky; top:51px; z-index:19;
+  }
+  .tab {
+    padding:12px 4px; text-align:center; font-size:13.5px; font-weight:600; color:var(--muted);
+    border-bottom:3px solid transparent; cursor:pointer;
+  }
+  .tab.active { color:var(--espresso); border-bottom-color:var(--caramel); font-weight:700; }
+  .container { max-width:720px; margin:0 auto; padding:14px; }
+  .card {
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:14px; margin-bottom:12px;
+  }
+  .row-between { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  button {
+    border:none; border-radius:12px; padding:11px 15px; font-weight:700; font-size:14px; cursor:pointer;
+  }
+  button:disabled { opacity:0.55; }
+  .btn-primary { background:var(--caramel); color:#fff; }
+  .btn-dark { background:var(--espresso); color:#fff; }
+  .btn-light { background:var(--cream); color:var(--espresso); }
+  .btn-outline { background:#fff; color:var(--espresso); border:1px solid var(--border); }
+  .btn-danger { background:#FFEBEE; color:var(--danger); }
+  .btn-sm { padding:6px 10px; font-size:12px; border-radius:8px; }
+  label { display:block; font-size:13px; font-weight:700; margin:12px 0 5px; color:var(--espresso); }
+  input, textarea, select {
+    width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--border);
+    font-size:15px; background:#fff; color:var(--espresso);
+  }
+  textarea { min-height:92px; line-height:1.5; resize:vertical; }
+  .pills { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; }
+  .pill {
+    white-space:nowrap; padding:7px 13px; border-radius:50px; border:1px solid var(--border);
+    background:#fff; font-size:12.5px; font-weight:600; cursor:pointer;
+  }
+  .pill.active { background:var(--espresso); color:#fff; border-color:var(--espresso); }
+  .item-row {
+    display:flex; gap:12px; align-items:center; padding:11px; border:1px solid var(--border);
+    border-radius:14px; background:#fff; margin-bottom:9px; cursor:pointer;
+  }
+  .item-row img { width:56px; height:56px; border-radius:10px; object-fit:cover; background:var(--cream); flex-shrink:0; }
+  .badge {
+    display:inline-block; padding:2px 8px; border-radius:50px; font-size:11px; font-weight:700;
+    background:var(--cream); color:var(--caramel);
+  }
+  .badge.edited { background:#E8F5E9; color:var(--ok); }
+  .block-box {
+    border:1px solid var(--border); border-radius:12px; padding:10px; margin-top:8px; background:#FCF9F6;
+  }
+  .toast {
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1E1E1E; color:#fff;
+    padding:11px 18px; border-radius:50px; font-size:13.5px; font-weight:600; z-index:99;
+    box-shadow:0 4px 16px rgba(0,0,0,0.3); display:none; max-width:92vw; text-align:center;
+  }
+  .modal-bg {
+    position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:50; display:none;
+    align-items:center; justify-content:center; padding:16px;
+  }
+  .modal { background:#fff; border-radius:20px; padding:20px; width:100%; max-width:440px; }
+  .ing-line { display:grid; grid-template-columns:1fr 110px 34px; gap:6px; margin-bottom:6px; align-items:center; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>☕ Quản Trị Pocket Barista</h1>
+  <button class="token-btn" id="tokenBtn" onclick="openTokenModal()">🔑 Cài mã khoá</button>
+</header>
+
+<div class="tabs">
+  <div class="tab active" id="tab_blog" onclick="switchTab('blog')">📰 Blog</div>
+  <div class="tab" id="tab_sop" onclick="switchTab('sop')">🍹 Công thức</div>
+  <div class="tab" id="tab_shop" onclick="switchTab('shop')">🛒 Kệ Shopee</div>
+</div>
+
+<div class="container" id="mainArea">
+  <div class="card">Đang tải dữ liệu từ kho GitHub...</div>
+</div>
+
+<!-- Hộp thoại cài Token chủ sở hữu 1 lần -->
+<div class="modal-bg" id="tokenModal">
+  <div class="modal">
+    <h3 style="margin:0 0 8px">🔑 Mã khoá Chủ App (GitHub Token)</h3>
+    <p style="font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 12px">
+      Chỉ cần dán <b>1 lần duy nhất</b> trên điện thoại này. Mã được lưu kín trong bộ nhớ riêng của trình duyệt máy bạn (không gửi cho bất kỳ bên thứ ba nào).
+    </p>
+    <input type="password" id="tokenInput" placeholder="github_pat_... hoặc ghp_..." />
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn-primary" style="flex:1" onclick="saveToken()">Lưu mã khoá</button>
+      <button class="btn-light" onclick="closeTokenModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="hiddenImgPicker" accept="image/*" style="display:none" />
+<div class="toast" id="toastBox"></div>
+
+<script>
+const OWNER = "pocketbarista";
+const REPO  = "pocket-barista-blog";
+const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/`;
+const API_BASE = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+
+let currentTab = "blog";
+let blogData = { disclosure: "", posts: [] };
+let shopData = { disclosure: "", storefrontUrl: "", categories: [], products: [] };
+let sopBase  = { categories: [], drinks: [] };
+let sopOver  = { deletedUids: [], drinks: [] };
+
+// Trạng thái màn hình con
+let editingPostIdx = null;   // null = danh sách, >=0 = đang sửa bài
+let editingDrinkUid = null;  // null = danh sách, string = uid món đang sửa
+let sopQuery = "";
+let sopCatFilter = "all";
+let editingShopIdx = null;   // null = danh sách, >=0 hoặc -1 = thêm/sửa SP
+let shopCatFilter = "all";
+let shopQuery = "";
+let imgPickCallback = null;
+
+function getToken() { return (localStorage.getItem("pb_gh_token") || "").trim(); }
+function updateTokenBtn() {
+  const btn = document.getElementById("tokenBtn");
+  if (getToken()) { btn.textContent = "🟢 Đã nối GitHub"; btn.style.background = "rgba(46,125,50,0.85)"; }
+  else { btn.textContent = "🔑 Cài mã khoá"; btn.style.background = "rgba(255,255,255,0.16)"; }
+}
+function openTokenModal() {
+  document.getElementById("tokenInput").value = getToken();
+  document.getElementById("tokenModal").style.display = "flex";
+}
+function closeTokenModal() { document.getElementById("tokenModal").style.display = "none"; }
+function saveToken() {
+  const v = document.getElementById("tokenInput").value.trim();
+  if (v) localStorage.setItem("pb_gh_token", v); else localStorage.removeItem("pb_gh_token");
+  updateTokenBtn(); closeTokenModal(); toast("Đã lưu mã khoá trên điện thoại này!");
+}
+
+function toast(msg, ms = 3200) {
+  const b = document.getElementById("toastBox");
+  b.textContent = msg; b.style.display = "block";
+  clearTimeout(b._t); b._t = setTimeout(() => b.style.display = "none", ms);
+}
+
+function resolveImg(u) {
+  u = (u || "").trim();
+  if (!u) return "";
+  if (u.startsWith("http://") || u.startsWith("https://")) return u;
+  return RAW_BASE + u.replace(/^\/+/, "");
+}
+function sopImgUrl(img) {
+  img = (img || "").trim();
+  if (!img) return "";
+  if (img.startsWith("http://") || img.startsWith("https://") || img.startsWith("images/")) return resolveImg(img);
+  const base = img.replace(/\.[^.]+$/, "");
+  return `${RAW_BASE}drink_thumbs/${base}.jpg`;
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+async function ghGetJson(path, fallback) {
+  try {
+    // Nếu có token, đọc qua API để không bị trễ cache CDN 3 phút của GitHub Raw khi vừa sửa xong!
+    const tok = getToken();
+    if (tok && path !== "sop_recipes.json") {
+      const r = await fetch(API_BASE + path + "?t=" + Date.now(), {
+        headers: { "Authorization": `Bearer ${tok}`, "Accept": "application/vnd.github.raw+json" },
+        cache: "no-store"
+      });
+      if (r.ok) return await r.json();
+    }
+    const r2 = await fetch(RAW_BASE + path + "?t=" + Date.now(), { cache: "no-store" });
+    if (r2.ok) return await r2.json();
+  } catch (e) { console.warn("Load warn", path, e); }
+  return fallback;
+}
+
+async function ghPutFile(path, contentOrB64, isRawBase64, message) {
+  const tok = getToken();
+  if (!tok) { openTokenModal(); throw new Error("Chưa nhập mã khoá GitHub!"); }
+  let sha = undefined;
+  const check = await fetch(API_BASE + path, {
+    headers: { "Authorization": `Bearer ${tok}`, "Accept": "application/vnd.github+json" },
+    cache: "no-store"
+  });
+  if (check.ok) {
+    const j = await check.json();
+    sha = j.sha;
+  }
+  const body = {
+    message: message || `Update ${path} from Mobile Admin`,
+    content: isRawBase64 ? contentOrB64 : utf8ToBase64(contentOrB64)
+  };
+  if (sha) body.sha = sha;
+  const res = await fetch(API_BASE + path, {
+    method: "PUT",
+    headers: {
+      "Authorization": `Bearer ${tok}`,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) {
+    const errTxt = await res.text();
+    throw new Error(`GitHub báo lỗi (${res.status}): Kiểm tra lại Mã khoá!`);
+  }
+  return await res.json();
+}
+
+// Chọn ảnh từ điện thoại -> Tự động thu gọn kích thước mượt nhẹ -> Đẩy thẳng lên thư mục images/ của GitHub!
+function pickAndUploadImage(maxDim, cb) {
+  if (!getToken()) { openTokenModal(); return; }
+  imgPickCallback = { maxDim, cb };
+  const inp = document.getElementById("hiddenImgPicker");
+  inp.value = "";
+  inp.click();
+}
+
+document.getElementById("hiddenImgPicker").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (!f || !imgPickCallback) return;
+  const { maxDim, cb } = imgPickCallback;
+  toast("⏳ Đang nén & tải ảnh lên GitHub...", 15000);
+  try {
+    const b64 = await compressImageFile(f, maxDim || 1080, 0.84);
+    const fname = `images/img_${Date.now()}.jpg`;
+    await ghPutFile(fname, b64, true, `Upload image ${fname}`);
+    toast("✅ Đã tải ảnh lên thành công!");
+    cb(fname);
+  } catch (err) {
+    alert("Không tải được ảnh: " + err.message);
+  }
+});
+
+function compressImageFile(file, maxDim, quality) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = cv.toDataURL("image/jpeg", quality);
+      resolve(dataUrl.split(",")[1]);
+    };
+    img.onerror = () => reject(new Error("Không đọc được file ảnh"));
+    img.src = url;
+  });
+}
+
+function normSearch(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+}
+function slugify(s) {
+  return normSearch(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || ("muc-" + Date.now());
+}
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+async function initLoad() {
+  updateTokenBtn();
+  const [b, sh, sb, so] = await Promise.all([
+    ghGetJson("blog_posts.json", { disclosure: "", posts: [] }),
+    ghGetJson("shopping_links.json", { disclosure: "", categories: [], products: [] }),
+    ghGetJson("sop_recipes.json", { categories: [], drinks: [] }),
+    ghGetJson("sop_overrides.json", { deletedUids: [], drinks: [] })
+  ]);
+  blogData = b; shopData = sh; sopBase = sb; sopOver = so;
+  if (!Array.isArray(sopOver.deletedUids)) sopOver.deletedUids = [];
+  if (!Array.isArray(sopOver.drinks)) sopOver.drinks = [];
+  render();
+}
+
+function switchTab(t) {
+  currentTab = t;
+  editingPostIdx = null; editingDrinkUid = null; editingShopIdx = null;
+  ["blog","sop","shop"].forEach(k => document.getElementById("tab_" + k).classList.toggle("active", k === t));
+  render();
+}
+
+function render() {
+  if (currentTab === "blog") renderBlog();
+  else if (currentTab === "sop") renderSop();
+  else renderShop();
+}
+
+/* ======================== TAB 1: BLOG PHA CHẾ ======================== */
+function renderBlog() {
+  const box = document.getElementById("mainArea");
+  if (editingPostIdx === null) {
+    box.innerHTML = `
+      <div class="row-between" style="margin-bottom:12px">
+        <strong>Bài viết đã đăng (${(blogData.posts || []).length})</strong>
+        <button class="btn-primary" onclick="newBlogPost()">+ Viết bài mới</button>
+      </div>
+      ${(blogData.posts || []).map((p, i) => `
+        <div class="card" onclick="editingPostIdx=${i};renderBlog()" style="cursor:pointer">
+          <div class="row-between">
+            <span class="badge">${esc(p.category || 'Chia sẻ')}</span>
+            <small style="color:var(--muted)">${esc(p.date || '')} · ${p.readMinutes || 3} phút</small>
+          </div>
+          <h3 style="margin:8px 0 4px;font-size:16px">${esc(p.title)}</h3>
+          <div style="font-size:13px;color:var(--muted)">${esc((p.summary || '').slice(0, 110))}...</div>
+        </div>
+      `).join("") || '<div class="card">Chưa có bài viết nào.</div>'}
+    `;
+    return;
+  }
+
+  const p = blogData.posts[editingPostIdx];
+  if (!Array.isArray(p.blocks)) p.blocks = (p.paragraphs || []).map(t => ({ type: "text", text: t }));
+  p.products = p.products || [];
+
+  box.innerHTML = `
+    <div class="row-between" style="margin-bottom:10px">
+      <button class="btn-light btn-sm" onclick="editingPostIdx=null;renderBlog()">← Quay lại</button>
+      <button class="btn-danger btn-sm" onclick="delBlogPost(${editingPostIdx})">🗑 Xoá bài</button>
+    </div>
+    <div class="card">
+      <label>Tiêu đề bài báo</label>
+      <input value="${esc(p.title)}" oninput="blogData.posts[${editingPostIdx}].title=this.value;blogData.posts[${editingPostIdx}].id=slugify(this.value)" />
+      <div style="display:grid;grid-template-columns:1fr 90px 110px;gap:8px">
+        <div><label>Chuyên mục</label><input value="${esc(p.category)}" oninput="blogData.posts[${editingPostIdx}].category=this.value" /></div>
+        <div><label>Phút đọc</label><input type="number" value="${p.readMinutes||3}" oninput="blogData.posts[${editingPostIdx}].readMinutes=parseInt(this.value)||3" /></div>
+        <div><label>Ngày</label><input value="${esc(p.date||'')}" oninput="blogData.posts[${editingPostIdx}].date=this.value" /></div>
+      </div>
+      <label>Đoạn tóm tắt mở đầu (Sapo)</label>
+      <textarea style="min-height:68px" oninput="blogData.posts[${editingPostIdx}].summary=this.value">${esc(p.summary||'')}</textarea>
+
+      <label>Nội dung bài báo (Chữ & Ảnh xen kẽ)</label>
+      ${p.blocks.map((b, k) => b.type === "image" ? `
+        <div class="block-box">
+          <div class="row-between" style="margin-bottom:6px">
+            <strong style="font-size:12px;color:var(--caramel)">🖼️ ẢNH #${k+1}</strong>
+            <div>
+              <button class="btn-outline btn-sm" onclick="moveBlogBlock(${k},-1)">↑</button>
+              <button class="btn-outline btn-sm" onclick="moveBlogBlock(${k},1)">↓</button>
+              <button class="btn-danger btn-sm" onclick="pRemoveBlock(${k})">✕</button>
+            </div>
+          </div>
+          ${b.url ? `<img src="${esc(resolveImg(b.url))}" style="width:100%;border-radius:10px;margin-bottom:6px;max-height:220px;object-fit:cover"/>` : ''}
+          <div style="display:flex;gap:6px;margin-bottom:6px">
+            <input value="${esc(b.url||'')}" placeholder="Link ảnh..." oninput="blogData.posts[${editingPostIdx}].blocks[${k}].url=this.value" />
+            <button class="btn-light btn-sm" style="white-space:nowrap" onclick="uploadForBlogBlock(${k})">📷 Chọn ảnh</button>
+          </div>
+          <input value="${esc(b.caption||'')}" placeholder="Chú thích nghiêng dưới ảnh (tuỳ chọn)" oninput="blogData.posts[${editingPostIdx}].blocks[${k}].caption=this.value" />
+        </div>
+      ` : `
+        <div class="block-box">
+          <div class="row-between" style="margin-bottom:6px">
+            <strong style="font-size:12px;color:var(--caramel)">${(b.text||'').startsWith('## ')?'📌 TIÊU ĐỀ PHỤ':'📝 ĐOẠN VĂN'} #${k+1}</strong>
+            <div>
+              <button class="btn-outline btn-sm" onclick="moveBlogBlock(${k},-1)">↑</button>
+              <button class="btn-outline btn-sm" onclick="moveBlogBlock(${k},1)">↓</button>
+              <button class="btn-danger btn-sm" onclick="pRemoveBlock(${k})">✕</button>
+            </div>
+          </div>
+          <textarea oninput="blogData.posts[${editingPostIdx}].blocks[${k}].text=this.value">${esc(b.text||'')}</textarea>
+        </div>
+      `).join("")}
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn-light btn-sm" onclick="addBlogBlock('text')">📝 + Đoạn văn</button>
+        <button class="btn-light btn-sm" onclick="addBlogBlock('head')">📌 + Tiêu đề phụ</button>
+        <button class="btn-primary btn-sm" onclick="addBlogPhotoFromPhone()">📷 + Chèn ảnh từ máy</button>
+      </div>
+
+      <label style="margin-top:16px">🛒 Đính kèm sản phẩm Shopee cuối bài</label>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <select id="pickShopProd">
+          ${(shopData.products || []).map((sp, si) => `<option value="${si}">${esc(sp.title.slice(0,55))} (${esc(sp.price)})</option>`).join("")}
+        </select>
+        <button class="btn-light btn-sm" style="white-space:nowrap" onclick="attachShopProd()">+ Gắn</button>
+      </div>
+      ${p.products.map((pr, pi) => `
+        <div class="block-box row-between">
+          <div style="font-size:13px"><b>${esc(pr.title)}</b><br/><small style="color:var(--muted)">${esc(pr.note||'')}</small></div>
+          <button class="btn-danger btn-sm" onclick="blogData.posts[${editingPostIdx}].products.splice(${pi},1);renderBlog()">Xoá</button>
+        </div>
+      `).join("")}
+
+      <button class="btn-primary" style="width:100%;margin-top:18px;padding:14px" id="btnSaveBlog" onclick="publishBlog()">🚀 Lưu & Xuất bản Blog lên App</button>
+    </div>
+  `;
+}
+
+function newBlogPost() {
+  blogData.posts.unshift({
+    id: "bai-" + Date.now(), category: "Chuyện pha chế", title: "Tiêu đề bài viết mới",
+    summary: "", coverImage: "", readMinutes: 3, date: new Date().toLocaleDateString("vi-VN"),
+    blocks: [{ type: "text", text: "" }], products: []
+  });
+  editingPostIdx = 0; renderBlog();
+}
+function addBlogBlock(kind) {
+  const b = blogData.posts[editingPostIdx].blocks;
+  if (kind === "head") b.push({ type: "text", text: "## Tiêu đề mục" });
+  else b.push({ type: "text", text: "" });
+  renderBlog();
+}
+function addBlogPhotoFromPhone() {
+  pickAndUploadImage(1080, (fname) => {
+    blogData.posts[editingPostIdx].blocks.push({ type: "image", url: fname, caption: "" });
+    renderBlog();
+  });
+}
+function uploadForBlogBlock(k) {
+  pickAndUploadImage(1080, (fname) => {
+    blogData.posts[editingPostIdx].blocks[k].url = fname;
+    renderBlog();
+  });
+}
+function moveBlogBlock(k, dir) {
+  const b = blogData.posts[editingPostIdx].blocks;
+  const t = k + dir; if (t < 0 || t >= b.length) return;
+  [b[k], b[t]] = [b[t], b[k]]; renderBlog();
+}
+function pRemoveBlock(k) { blogData.posts[editingPostIdx].blocks.splice(k, 1); renderBlog(); }
+function attachShopProd() {
+  const si = parseInt(document.getElementById("pickShopProd").value, 10);
+  const sp = (shopData.products || [])[si];
+  if (!sp) return;
+  blogData.posts[editingPostIdx].products.push({ title: sp.title, note: sp.price ? `Giá tham khảo: ${sp.price}` : "", url: sp.url });
+  renderBlog();
+}
+async function delBlogPost(idx) {
+  if (!confirm("Xoá bài viết này và cập nhật lên App?")) return;
+  blogData.posts.splice(idx, 1);
+  editingPostIdx = null;
+  await publishBlog();
+}
+async function publishBlog() {
+  try {
+    toast("⏳ Đang xuất bản Blog lên GitHub...", 15000);
+    await ghPutFile("blog_posts.json", JSON.stringify(blogData, null, 2), false, "Update blog_posts.json from Mobile Admin");
+    toast("🎉 Đã đăng Blog! Mở lại App để xem ngay!");
+    renderBlog();
+  } catch (e) { alert(e.message); }
+}
+
+/* ======================== TAB 2: 251+ CÔNG THỨC SOP ======================== */
+function getMergedDrinks() {
+  const del = new Set(sopOver.deletedUids || []);
+  const overMap = new Map((sopOver.drinks || []).map(d => [d.uid, d]));
+  const baseUids = new Set((sopBase.drinks || []).map(d => d.uid));
+  const out = [];
+  for (const [uid, d] of overMap.entries()) {
+    if (!baseUids.has(uid) && !del.has(uid)) out.push({ drink: d, isCustom: true });
+  }
+  for (const orig of (sopBase.drinks || [])) {
+    if (del.has(orig.uid)) continue;
+    if (overMap.has(orig.uid)) out.push({ drink: overMap.get(orig.uid), isCustom: true });
+    else out.push({ drink: orig, isCustom: false });
+  }
+  return out;
+}
+
+function renderSop() {
+  const box = document.getElementById("mainArea");
+  const all = getMergedDrinks();
+
+  if (editingDrinkUid === null) {
+    const q = normSearch(sopQuery);
+    const filtered = all.filter(({ drink }) => {
+      const okCat = sopCatFilter === "all" || drink.source === sopCatFilter;
+      const okQ = !q || normSearch(drink.name + " " + drink.category).includes(q);
+      return okCat && okQ;
+    });
+
+    box.innerHTML = `
+      <div class="row-between" style="margin-bottom:10px">
+        <strong>Kho Công Thức (${all.length} món)</strong>
+        <button class="btn-primary btn-sm" onclick="addNewDrink()">+ Thêm món mới</button>
+      </div>
+      <input placeholder="🔍 Tìm tên món (gõ không dấu vd: bac xiu)..." value="${esc(sopQuery)}" oninput="sopQuery=this.value;renderSopListOnly()" style="margin-bottom:10px" />
+      <div class="pills">
+        <span class="pill ${sopCatFilter==='all'?'active':''}" onclick="sopCatFilter='all';renderSop()">Tất cả (${all.length})</span>
+        ${(sopBase.categories || []).map(c => `
+          <span class="pill ${sopCatFilter===c.id?'active':''}" onclick="sopCatFilter='${c.id}';renderSop()">${esc(c.name)}</span>
+        `).join("")}
+      </div>
+      <div id="sopListBox"></div>
+    `;
+    renderSopListOnly();
+    return;
+  }
+
+  // Đang chỉnh sửa 1 món
+  const found = all.find(x => x.drink.uid === editingDrinkUid);
+  if (!found) { editingDrinkUid = null; renderSop(); return; }
+  // Làm việc trên bản sao sâu trong sopOver
+  let d = (sopOver.drinks || []).find(x => x.uid === editingDrinkUid);
+  if (!d) {
+    d = JSON.parse(JSON.stringify(found.drink));
+    sopOver.drinks.push(d);
+  }
+  d.sizes = d.sizes || {};
+  ["S","M","L"].forEach(k => { if (!d.sizes[k]) d.sizes[k] = { na: false, note: "", lines: [] }; d.sizes[k].lines = d.sizes[k].lines || []; });
+
+  const hasRemoteImg = (d.image || "").startsWith("http") || (d.image || "").startsWith("images/");
+  box.innerHTML = `
+    <div class="row-between" style="margin-bottom:10px">
+      <button class="btn-light btn-sm" onclick="cancelEditIfUnchanged('${esc(d.uid)}')">← Danh sách</button>
+      <div style="display:flex;gap:6px">
+        ${(sopBase.drinks||[]).some(b => b.uid === d.uid) ? `<button class="btn-outline btn-sm" onclick="revertDrink('${esc(d.uid)}')">↩️ Khôi phục gốc</button>` : ''}
+        <button class="btn-danger btn-sm" onclick="deleteDrink('${esc(d.uid)}')">🗑 Xoá món</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label>Tên món hiển thị</label>
+      <input value="${esc(d.name)}" oninput="getOverDrink('${esc(d.uid)}').name=this.value" />
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label>Mảng đồ uống</label>
+          <select onchange="changeDrinkCat('${esc(d.uid)}', this.value)">
+            ${(sopBase.categories || []).map(c => `<option value="${c.id}" ${d.source===c.id?'selected':''}>${esc(c.name)}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label>Trạng thái phục vụ</label>
+          <select onchange="changeDrinkMode('${esc(d.uid)}', this.value)">
+            <option value="cold" ${d.mode==='cold' && !d.hot_only?'selected':''}>🧊 Dùng lạnh</option>
+            <option value="hot" ${d.mode==='hot' && !d.hot_only?'selected':''}>🔥 Dùng nóng</option>
+            <option value="hot_only" ${d.hot_only?'selected':''}>🔥 Chỉ dùng nóng</option>
+          </select>
+        </div>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;margin-top:10px">
+        <input type="checkbox" style="width:20px;height:20px" ${d.sunny?'checked':''} onchange="getOverDrink('${esc(d.uid)}').sunny=this.checked" />
+        ☀️ Gắn nhãn "Đề xuất trời nắng"
+      </label>
+
+      <label>Ảnh minh hoạ món (1:1)</label>
+      ${hasRemoteImg ? `<img src="${esc(resolveImg(d.image))}" style="width:140px;height:140px;border-radius:14px;object-fit:cover;display:block;margin-bottom:8px"/>`
+                     : `<div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">Đang dùng ảnh đóng gói sẵn trong App (<code>${esc(d.image || 'mặc định')}</code>). Bấm nút dưới nếu muốn chụp/thay ảnh mới từ điện thoại:</div>`}
+      <div style="display:flex;gap:8px">
+        <input value="${esc(d.image || '')}" oninput="getOverDrink('${esc(d.uid)}').image=this.value" placeholder="Tên ảnh hoặc link..." />
+        <button class="btn-primary btn-sm" style="white-space:nowrap" onclick="uploadDrinkPhoto('${esc(d.uid)}')">📷 Đổi ảnh mới</button>
+      </div>
+
+      ${["S","M","L"].map(szKey => {
+        const sz = d.sizes[szKey];
+        return `
+          <div class="block-box" style="margin-top:14px">
+            <div class="row-between" style="margin-bottom:8px">
+              <strong>Định lượng Size ${szKey}</strong>
+              <label style="margin:0;font-size:12px;display:flex;align-items:center;gap:5px">
+                <input type="checkbox" style="width:16px;height:16px" ${sz.na?'checked':''} onchange="getOverDrink('${esc(d.uid)}').sizes['${szKey}'].na=this.checked;renderSop()" />
+                Không áp dụng size này
+              </label>
+            </div>
+            ${sz.na ? `<div style="font-size:12.5px;color:var(--muted)">Size ${szKey} đang tắt cho món này.</div>` : `
+              ${sz.lines.map((ln, li) => `
+                <div class="ing-line">
+                  <input placeholder="Tên nguyên liệu" value="${esc(ln.name)}" oninput="getOverDrink('${esc(d.uid)}').sizes['${szKey}'].lines[${li}].name=this.value" />
+                  <input placeholder="vd: 40ml" value="${esc(ln.text)}" oninput="getOverDrink('${esc(d.uid)}').sizes['${szKey}'].lines[${li}].text=this.value" />
+                  <button class="btn-danger btn-sm" onclick="getOverDrink('${esc(d.uid)}').sizes['${szKey}'].lines.splice(${li},1);renderSop()">✕</button>
+                </div>
+              `).join("")}
+              <button class="btn-light btn-sm" onclick="getOverDrink('${esc(d.uid)}').sizes['${szKey}'].lines.push({name:'',text:''});renderSop()">+ Thêm dòng nguyên liệu</button>
+            `}
+          </div>
+        `;
+      }).join("")}
+
+      <label>Các bước pha chế (cách nhau bằng dấu chấm câu)</label>
+      <textarea oninput="getOverDrink('${esc(d.uid)}').steps=this.value">${esc(d.steps || '')}</textarea>
+
+      <label>Mẹo / Ghi chú thêm (mỗi dòng 1 ý)</label>
+      <textarea style="min-height:64px" oninput="getOverDrink('${esc(d.uid)}').notes=this.value.split('\\n').map(s=>s.trim()).filter(Boolean)">${esc((d.notes || []).join("\n"))}</textarea>
+
+      <button class="btn-primary" style="width:100%;margin-top:18px;padding:14px" onclick="publishSopOverrides()">🚀 Lưu Công thức lên App</button>
+    </div>
+  `;
+}
+
+function renderSopListOnly() {
+  const listBox = document.getElementById("sopListBox");
+  if (!listBox) return;
+  const q = normSearch(sopQuery);
+  const all = getMergedDrinks().filter(({ drink }) => {
+    const okCat = sopCatFilter === "all" || drink.source === sopCatFilter;
+    const okQ = !q || normSearch(drink.name + " " + drink.category).includes(q);
+    return okCat && okQ;
+  });
+  listBox.innerHTML = all.slice(0, 80).map(({ drink, isCustom }) => `
+    <div class="item-row" onclick="editingDrinkUid='${esc(drink.uid)}';renderSop()">
+      <div style="flex:1">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px">
+          <span class="badge">${esc(drink.category)}</span>
+          ${isCustom ? '<span class="badge edited">Đã chỉnh sửa / Mới</span>' : ''}
+        </div>
+        <strong style="font-size:15px">${esc(drink.name)}</strong>
+      </div>
+      <span style="color:var(--caramel);font-weight:700;font-size:13px">Sửa →</span>
+    </div>
+  `).join("") + (all.length > 80 ? `<div style="text-align:center;font-size:12.5px;color:var(--muted);padding:8px">Đang hiện 80/${all.length} món — gõ ô tìm kiếm phía trên để lọc nhanh nhé!</div>` : "");
+}
+
+function getOverDrink(uid) { return sopOver.drinks.find(x => x.uid === uid); }
+function changeDrinkCat(uid, catId) {
+  const d = getOverDrink(uid);
+  const c = (sopBase.categories || []).find(x => x.id === catId);
+  d.source = catId; if (c) d.category = c.name;
+}
+function changeDrinkMode(uid, val) {
+  const d = getOverDrink(uid);
+  if (val === "hot_only") { d.mode = "hot"; d.hot_only = true; }
+  else { d.mode = val; d.hot_only = false; }
+}
+function uploadDrinkPhoto(uid) {
+  pickAndUploadImage(900, (fname) => {
+    getOverDrink(uid).image = fname;
+    renderSop();
+  });
+}
+function addNewDrink() {
+  const firstCat = (sopBase.categories || [])[0] || { id: "01_ca_phe", name: "Cà phê" };
+  const uid = "custom_" + Date.now();
+  sopOver.drinks.unshift({
+    code: "MỚI", uid, source: firstCat.id, category: firstCat.name, group: "Món mới cập nhật",
+    name: "Tên món đồ uống mới", subtitle: "", image: "", mode: "cold", sunny: false, hot_only: false,
+    allergens: [], vessel: "", notes: [],
+    sizes: {
+      S: { na: false, note: "", lines: [{ name: "Sữa tươi lạnh", text: "80ml" }, { name: "Đá viên", text: "200g" }] },
+      M: { na: false, note: "", lines: [{ name: "Sữa tươi lạnh", text: "120ml" }, { name: "Đá viên", text: "280g" }] },
+      L: { na: false, note: "", lines: [{ name: "Sữa tươi lạnh", text: "170ml" }, { name: "Đá viên", text: "390g" }] }
+    },
+    steps: "Cho nguyên liệu vào bình lắc đều với đá. Rót ra ly và thưởng thức."
+  });
+  editingDrinkUid = uid;
+  renderSop();
+}
+function cancelEditIfUnchanged(uid) {
+  const baseOrig = (sopBase.drinks || []).find(x => x.uid === uid);
+  const cur = getOverDrink(uid);
+  if (baseOrig && cur && JSON.stringify(baseOrig) === JSON.stringify(cur)) {
+    sopOver.drinks = sopOver.drinks.filter(x => x.uid !== uid);
+  }
+  editingDrinkUid = null; renderSop();
+}
+async function revertDrink(uid) {
+  if (!confirm("Khôi phục công thức món này về bản gốc ban đầu?")) return;
+  sopOver.drinks = sopOver.drinks.filter(x => x.uid !== uid);
+  sopOver.deletedUids = (sopOver.deletedUids || []).filter(x => x !== uid);
+  editingDrinkUid = null;
+  await publishSopOverrides();
+}
+async function deleteDrink(uid) {
+  if (!confirm("Ẩn / xoá món này khỏi App?")) return;
+  sopOver.drinks = sopOver.drinks.filter(x => x.uid !== uid);
+  if ((sopBase.drinks || []).some(x => x.uid === uid) && !sopOver.deletedUids.includes(uid)) {
+    sopOver.deletedUids.push(uid);
+  }
+  editingDrinkUid = null;
+  await publishSopOverrides();
+}
+async function publishSopOverrides() {
+  try {
+    toast("⏳ Đang lưu thay đổi Công thức lên GitHub...", 15000);
+    await ghPutFile("sop_overrides.json", JSON.stringify(sopOver, null, 2), false, "Update sop_overrides.json from Mobile Admin");
+    toast("🎉 Đã cập nhật Công thức! Mở lại App để nhận ngay!");
+    editingDrinkUid = null;
+    renderSop();
+  } catch (e) { alert(e.message); }
+}
+
+/* ======================== TAB 3: KỆ HÀNG SHOPEE ======================== */
+function renderShop() {
+  const box = document.getElementById("mainArea");
+  const prods = shopData.products || [];
+  const cats = shopData.categories || [];
+
+  if (editingShopIdx !== null) {
+    const isNew = editingShopIdx === -1;
+    const p = isNew ? { id: "sp_" + Date.now(), category: (cats[0]?.id || "coffee"), title: "", price: "", image: "", url: "" } : prods[editingShopIdx];
+    window._shopDraft = window._shopDraft || JSON.parse(JSON.stringify(p));
+    const d = window._shopDraft;
+
+    box.innerHTML = `
+      <div class="row-between" style="margin-bottom:10px">
+        <button class="btn-light btn-sm" onclick="window._shopDraft=null;editingShopIdx=null;renderShop()">← Kệ hàng</button>
+        ${!isNew ? `<button class="btn-danger btn-sm" onclick="delShopProd(${editingShopIdx})">🗑 Xoá SP</button>` : ''}
+      </div>
+      <div class="card">
+        <strong>${isNew ? '➕ Thêm sản phẩm Shopee mới' : '✏️ Chỉnh sửa sản phẩm'}</strong>
+        <label>Danh mục kệ hàng</label>
+        <select onchange="window._shopDraft.category=this.value">
+          ${cats.map(c => `<option value="${c.id}" ${d.category===c.id?'selected':''}>${esc(c.title)}</option>`).join("")}
+        </select>
+        <label>Tên sản phẩm</label>
+        <input value="${esc(d.title)}" oninput="window._shopDraft.title=this.value" placeholder="vd: Bột Matcha Nhật 100g" />
+        <label>Giá hiển thị</label>
+        <input value="${esc(d.price)}" oninput="window._shopDraft.price=this.value" placeholder="vd: 149.000đ" />
+        <label>Link Affiliate Shopee (https://s.shopee.vn/...)</label>
+        <input value="${esc(d.url)}" oninput="window._shopDraft.url=this.value" placeholder="https://s.shopee.vn/..." />
+        <label>Ảnh sản phẩm</label>
+        ${d.image ? `<img src="${esc(resolveImg(d.image))}" style="width:120px;height:120px;border-radius:12px;object-fit:cover;display:block;margin-bottom:8px"/>` : ''}
+        <div style="display:flex;gap:8px">
+          <input value="${esc(d.image)}" oninput="window._shopDraft.image=this.value" placeholder="Link ảnh hoặc bấm Chọn ảnh..." />
+          <button class="btn-light btn-sm" style="white-space:nowrap" onclick="uploadShopPhoto()">📷 Chọn ảnh</button>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:18px;padding:14px" onclick="commitShopItem()">🚀 Lưu Kệ hàng lên App</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = normSearch(shopQuery);
+  const filtered = prods.map((p, i) => ({ p, i })).filter(({ p }) => {
+    const okC = shopCatFilter === "all" || p.category === shopCatFilter;
+    const okQ = !q || normSearch(p.title).includes(q);
+    return okC && okQ;
+  });
+
+  box.innerHTML = `
+    <div class="row-between" style="margin-bottom:10px">
+      <strong>Siêu thị Shopee (${prods.length} món)</strong>
+      <button class="btn-primary btn-sm" onclick="window._shopDraft=null;editingShopIdx=-1;renderShop()">+ Thêm SP</button>
+    </div>
+    <input placeholder="🔍 Tìm sản phẩm trong kệ..." value="${esc(shopQuery)}" oninput="shopQuery=this.value;renderShopListOnly()" style="margin-bottom:10px" />
+    <div class="pills">
+      <span class="pill ${shopCatFilter==='all'?'active':''}" onclick="shopCatFilter='all';renderShop()">Tất cả (${prods.length})</span>
+      ${cats.map(c => `<span class="pill ${shopCatFilter===c.id?'active':''}" onclick="shopCatFilter='${c.id}';renderShop()">${esc(c.title)}</span>`).join("")}
+    </div>
+    <div id="shopListBox"></div>
+  `;
+  renderShopListOnly();
+}
+
+function renderShopListOnly() {
+  const lb = document.getElementById("shopListBox"); if (!lb) return;
+  const q = normSearch(shopQuery);
+  const filtered = (shopData.products || []).map((p, i) => ({ p, i })).filter(({ p }) => {
+    const okC = shopCatFilter === "all" || p.category === shopCatFilter;
+    const okQ = !q || normSearch(p.title).includes(q);
+    return okC && okQ;
+  });
+  lb.innerHTML = filtered.map(({ p, i }) => `
+    <div class="item-row" onclick="window._shopDraft=null;editingShopIdx=${i};renderShop()">
+      <img src="${esc(resolveImg(p.image))}" alt="" />
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(p.title)}</div>
+        <div style="color:var(--caramel);font-weight:700;font-size:13px;margin-top:3px">${esc(p.price || '')}</div>
+      </div>
+      <span style="color:var(--muted);font-size:12px">Sửa →</span>
+    </div>
+  `).join("");
+}
+
+function uploadShopPhoto() {
+  pickAndUploadImage(720, (fname) => {
+    window._shopDraft.image = fname;
+    renderShop();
+  });
+}
+async function commitShopItem() {
+  const d = window._shopDraft;
+  if (!d.title.trim() || !d.url.trim().startsWith("http")) { alert("Vui lòng nhập Tên sản phẩm & Link Shopee hợp lệ!"); return; }
+  if (editingShopIdx === -1) shopData.products.unshift(d);
+  else shopData.products[editingShopIdx] = d;
+  window._shopDraft = null; editingShopIdx = null;
+  await publishShop();
+}
+async function delShopProd(idx) {
+  if (!confirm("Xoá sản phẩm này khỏi kệ hàng?")) return;
+  shopData.products.splice(idx, 1);
+  window._shopDraft = null; editingShopIdx = null;
+  await publishShop();
+}
+async function publishShop() {
+  try {
+    toast("⏳ Đang cập nhật Kệ hàng lên GitHub...", 15000);
+    await ghPutFile("shopping_links.json", JSON.stringify(shopData, null, 2), false, "Update shopping_links.json from Mobile Admin");
+    toast("🎉 Đã lưu Kệ hàng Shopee!");
+    renderShop();
+  } catch (e) { alert(e.message); }
+}
+
+initLoad();
+</script>
+</body>
+</html>
