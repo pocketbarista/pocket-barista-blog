@@ -135,7 +135,10 @@ let sopBase  = { categories: [], drinks: [] };
 let sopOver  = { deletedUids: [], drinks: [] };
 
 // Trạng thái màn hình con
+const BLOG_PRESET_CATS = ["Chuyện Pha Chế", "Món Trend", "Tâm Sự Quán Xá", "Tin Tức F&B", "Mẹo Nguyên Liệu"];
 let editingPostIdx = null;   // null = danh sách, >=0 = đang sửa bài
+let blogCatFilter = "all";
+let blogQuery = "";
 let editingDrinkUid = null;  // null = danh sách, string = uid món đang sửa
 let sopQuery = "";
 let sopCatFilter = "all";
@@ -329,31 +332,50 @@ function render() {
 }
 
 /* ======================== TAB 1: BLOG PHA CHẾ ======================== */
+function getBlogCatList() {
+  const map = new Map();
+  BLOG_PRESET_CATS.forEach(c => map.set(normSearch(c), { name: c, count: 0 }));
+  (blogData.posts || []).forEach(p => {
+    const raw = (p.category || "Chuyện Pha Chế").trim() || "Chuyện Pha Chế";
+    const k = normSearch(raw);
+    if (map.has(k)) map.get(k).count += 1;
+    else map.set(k, { name: raw, count: 1 });
+  });
+  return Array.from(map.values());
+}
+
 function renderBlog() {
   const box = document.getElementById("mainArea");
   if (editingPostIdx === null) {
+    const allPosts = blogData.posts || [];
+    const cats = getBlogCatList();
+    const q = normSearch(blogQuery);
+    const filtered = allPosts.map((p, idx) => ({ p, idx })).filter(({ p }) => {
+      const okCat = blogCatFilter === "all" || normSearch(p.category || "Chuyện Pha Chế") === normSearch(blogCatFilter);
+      const okQ = !q || normSearch(p.title).includes(q) || normSearch(p.summary).includes(q) || normSearch(p.category).includes(q);
+      return okCat && okQ;
+    });
+
     box.innerHTML = `
-      <div class="row-between" style="margin-bottom:12px">
-        <strong>Bài viết đã đăng (${(blogData.posts || []).length})</strong>
+      <div class="row-between" style="margin-bottom:10px">
+        <strong>Bài viết đã đăng (${allPosts.length})</strong>
         <button class="btn-primary" onclick="newBlogPost()">+ Viết bài mới</button>
       </div>
-      ${(blogData.posts || []).map((p, i) => `
-        <div class="card" onclick="editingPostIdx=${i};renderBlog()" style="cursor:pointer">
-          <div class="row-between">
-            <span class="badge">${esc(p.category || 'Chia sẻ')}</span>
-            <small style="color:var(--muted)">${esc(p.date || '')} · ${p.readMinutes || 3} phút</small>
-          </div>
-          <h3 style="margin:8px 0 4px;font-size:16px">${esc(p.title)}</h3>
-          <div style="font-size:13px;color:var(--muted)">${esc((p.summary || '').slice(0, 110))}...</div>
-        </div>
-      `).join("") || '<div class="card">Chưa có bài viết nào.</div>'}
+      <input placeholder="🔍 Tìm tiêu đề bài viết, chủ đề..." value="${esc(blogQuery)}" oninput="blogQuery=this.value;renderBlogListItems()" style="margin-bottom:10px" />
+      <div class="pills">
+        <div class="pill ${blogCatFilter==='all'?'active':''}" onclick="blogCatFilter='all';renderBlog()">Tất cả (${allPosts.length})</div>
+        ${cats.map(c => `<div class="pill ${normSearch(blogCatFilter)===normSearch(c.name)?'active':''}" onclick="blogCatFilter='${esc(c.name)}';renderBlog()">${esc(c.name)}${c.count>0?` (${c.count})`:''}</div>`).join("")}
+      </div>
+      <div id="blogListItems"></div>
     `;
+    renderBlogListItems();
     return;
   }
 
   const p = blogData.posts[editingPostIdx];
   if (!Array.isArray(p.blocks)) p.blocks = (p.paragraphs || []).map(t => ({ type: "text", text: t }));
   p.products = p.products || [];
+  const cats = getBlogCatList();
 
   box.innerHTML = `
     <div class="row-between" style="margin-bottom:10px">
@@ -363,10 +385,14 @@ function renderBlog() {
     <div class="card">
       <label>Tiêu đề bài báo</label>
       <input value="${esc(p.title)}" oninput="blogData.posts[${editingPostIdx}].title=this.value;blogData.posts[${editingPostIdx}].id=slugify(this.value)" />
+      <label>Chuyên mục bài viết (chạm chọn nhanh hoặc tự gõ mục mới)</label>
+      <div class="pills" style="margin-bottom:6px">
+        ${cats.map(c => `<div class="pill ${normSearch(p.category)===normSearch(c.name)?'active':''}" onclick="blogData.posts[${editingPostIdx}].category='${esc(c.name)}';renderBlog()">${esc(c.name)}</div>`).join("")}
+      </div>
       <div style="display:grid;grid-template-columns:1fr 90px 110px;gap:8px">
-        <div><label>Chuyên mục</label><input value="${esc(p.category)}" oninput="blogData.posts[${editingPostIdx}].category=this.value" /></div>
-        <div><label>Phút đọc</label><input type="number" value="${p.readMinutes||3}" oninput="blogData.posts[${editingPostIdx}].readMinutes=parseInt(this.value)||3" /></div>
-        <div><label>Ngày</label><input value="${esc(p.date||'')}" oninput="blogData.posts[${editingPostIdx}].date=this.value" /></div>
+        <div><input placeholder="Tên chuyên mục..." value="${esc(p.category)}" oninput="blogData.posts[${editingPostIdx}].category=this.value" /></div>
+        <div><input type="number" title="Phút đọc" placeholder="Phút" value="${p.readMinutes||3}" oninput="blogData.posts[${editingPostIdx}].readMinutes=parseInt(this.value)||3" /></div>
+        <div><input placeholder="Ngày đăng" value="${esc(p.date||'')}" oninput="blogData.posts[${editingPostIdx}].date=this.value" /></div>
       </div>
       <label>Đoạn tóm tắt mở đầu (Sapo)</label>
       <textarea style="min-height:68px" oninput="blogData.posts[${editingPostIdx}].summary=this.value">${esc(p.summary||'')}</textarea>
@@ -428,9 +454,32 @@ function renderBlog() {
   `;
 }
 
+function renderBlogListItems() {
+  const box = document.getElementById("blogListItems");
+  if (!box) return;
+  const allPosts = blogData.posts || [];
+  const q = normSearch(blogQuery);
+  const filtered = allPosts.map((p, idx) => ({ p, idx })).filter(({ p }) => {
+    const okCat = blogCatFilter === "all" || normSearch(p.category || "Chuyện Pha Chế") === normSearch(blogCatFilter);
+    const okQ = !q || normSearch(p.title).includes(q) || normSearch(p.summary).includes(q) || normSearch(p.category).includes(q);
+    return okCat && okQ;
+  });
+  box.innerHTML = filtered.map(({ p, idx }) => `
+    <div class="card" onclick="editingPostIdx=${idx};renderBlog()" style="cursor:pointer">
+      <div class="row-between">
+        <span class="badge">${esc(p.category || 'Chuyện Pha Chế')}</span>
+        <small style="color:var(--muted)">${esc(p.date || '')} · ${p.readMinutes || 3} phút</small>
+      </div>
+      <h3 style="margin:8px 0 4px;font-size:16px">${esc(p.title)}</h3>
+      <div style="font-size:13px;color:var(--muted)">${esc((p.summary || '').slice(0, 110))}...</div>
+    </div>
+  `).join("") || `<div class="card" style="text-align:center;color:var(--muted)">Chưa có bài viết trong mục này.</div>`;
+}
+
 function newBlogPost() {
+  const initCat = blogCatFilter !== "all" ? blogCatFilter : "Chuyện Pha Chế";
   blogData.posts.unshift({
-    id: "bai-" + Date.now(), category: "Chuyện pha chế", title: "Tiêu đề bài viết mới",
+    id: "bai-" + Date.now(), category: initCat, title: "Tiêu đề bài viết mới",
     summary: "", coverImage: "", readMinutes: 3, date: new Date().toLocaleDateString("vi-VN"),
     blocks: [{ type: "text", text: "" }], products: []
   });
