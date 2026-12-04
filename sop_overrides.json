@@ -1,4 +1,102 @@
 {
   "deletedUids": [],
-  "drinks": []
+  "drinks": [
+    {
+      "code": "MỚI",
+      "uid": "custom_1796351267718",
+      "source": "02_matcha",
+      "category": "Matcha",
+      "group": "Món mới cập nhật",
+      "name": "Matcha Dâu Sữa Dừa",
+      "subtitle": "",
+      "image": "",
+      "mode": "cold",
+      "sunny": false,
+      "hot_only": false,
+      "allergens": [],
+      "vessel": "",
+      "notes": [
+        "Không dùng nước sôi 100°C đánh matcha để tránh đắng chát.",
+        "Cho đủ đá viên chắc gần đầy ly để giữ phân tầng sắc nét.",
+        "Ly 500ml (Size M) - Món 3 tầng Đỏ - Trắng - Xanh hợp trọn mùa Noel, Tết Tây đến Tết Nguyên Đán; vị béo thanh của sữa dừa kết hợp sốt dâu chua ngọt và matcha đậm vị."
+      ],
+      "sizes": {
+        "S": {
+          "na": true,
+          "note": "",
+          "lines": [
+            {
+              "name": "Sữa tươi lạnh",
+              "text": "80ml"
+            },
+            {
+              "name": "Đá viên",
+              "text": "200g"
+            }
+          ]
+        },
+        "M": {
+          "na": false,
+          "note": "",
+          "lines": [
+            {
+              "name": "Mứt/sốt dâu tây (có thịt dâu cắt hạt lựu)",
+              "text": "40ml"
+            },
+            {
+              "name": "Nước cốt dừa (hoặc sữa dừa pha chế)",
+              "text": "30ml"
+            },
+            {
+              "name": "Sữa tươi không đường",
+              "text": "80ml"
+            },
+            {
+              "name": "Sữa đặc",
+              "text": "15ml"
+            },
+            {
+              "name": "Syrup đường",
+              "text": "10ml"
+            },
+            {
+              "name": "Muối tinh",
+              "text": "1 nhúm nhỏ (~0,1g)"
+            },
+            {
+              "name": "Bột matcha nguyên chất",
+              "text": "3-4g"
+            },
+            {
+              "name": "Nước nóng 76-80°C",
+              "text": "40ml"
+            },
+            {
+              "name": "Đá viên chắc",
+              "text": "150-180g"
+            },
+            {
+              "name": "Trang trí: Dâu tây tươi & lá hương thảo (rosemary)",
+              "text": "1 lát dâu, 1 nhánh"
+            }
+          ]
+        },
+        "L": {
+          "na": true,
+          "note": "",
+          "lines": [
+            {
+              "name": "Sữa tươi lạnh",
+              "text": "170ml"
+            },
+            {
+              "name": "Đá viên",
+              "text": "390g"
+            }
+          ]
+        }
+      },
+      "steps": "Rây mịn 3-4g bột matcha vào chén, rót 40ml nước 76-80°C rồi đánh tan mịn bằng chổi Chasen hoặc máy tạo bọt theo hình chữ W/M đến khi nổi bọt xanh mượt. Khuấy đều 30ml nước cốt dừa, 80ml sữa tươi không đường, 15ml sữa đặc, 10ml syrup đường và 1 nhúm muối tinh trong ca đong. Cho 40ml sốt dâu vào đáy ly, tán nhẹ quanh thành đáy. Thêm đá viên chắc gần đầy ly rồi rót từ từ hỗn hợp sữa dừa lên mặt đá. Đặt lưng muỗng sát mặt đá, rót nhẹ lớp matcha lên trên cùng để tách 3 tầng Đỏ - Trắng - Xanh rõ nét. Trang trí lát dâu tươi và nhánh hương thảo."
+    }
+  ]
 }
