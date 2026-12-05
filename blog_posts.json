@@ -2,9 +2,45 @@
   "disclosure": "Liên kết tiếp thị: khi bạn mua sắm qua các kệ hàng gợi ý trong bài, Pocket Barista có thể nhận một khoản hoa hồng nhỏ từ Shopee mà giá bạn trả không thay đổi.",
   "posts": [
     {
+      "id": "gia-ca-phe-trong-nuoc-ngay-05-12-2026-giam-nhe-l",
+      "category": "Tin Tức",
+      "title": "Giá cà phê trong nước ngày 05/12/2026 giảm nhẹ: Lưu ý nhập hàng cho chủ quán",
+      "summary": "Giá cà phê nhân xô Tây Nguyên ngày 05/12/2026 bình quân 73.400 đ/kg (giảm 500 đ/kg), kéo giá cà phê rang xay bình quân hạ nhẹ về 152.100 đ/kg. Cập nhật chi tiết theo từng vùng và lưu ý tối ưu chi phí cho chủ quán.",
+      "coverImage": "",
+      "readMinutes": 3,
+      "date": "5/12/2026",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "## Giá cà phê trong nước theo vùng (05/12/2026)"
+        },
+        {
+          "type": "text",
+          "text": "Cập nhật sáng 05/12/2026 từ Chợ Cà Phê, giá cà phê nhân xô nội địa bình quân đạt 73.400 đ/kg (giảm 500 đ/kg, tương đương -0,68% so với hôm qua). Mức giá cụ thể tại các tỉnh Tây Nguyên:\n- Đắk Nông: 73.500 đ/kg (giảm 500 đ/kg)\n- Đắk Lắk: 73.300 đ/kg (giảm 600 đ/kg)\n- Gia Lai: 73.300 đ/kg (giảm 600 đ/kg)\n- Lâm Đồng: 72.200 đ/kg (giảm 600 đ/kg)\nỞ phân khúc thành phẩm, giá cà phê hạt rang xay bình quân đạt 152.100 đ/kg (giảm 300 đ/kg, -0,20%), biên độ tham chiếu từ 152.100 - 288.400 đ/kg (Robusta S18 Clean ở mức 152.100 đ/kg)."
+        },
+        {
+          "type": "text",
+          "text": "## Vì sao giá cà phê hôm nay hạ nhiệt?"
+        },
+        {
+          "type": "text",
+          "text": "- Nguồn cung đầu mùa: Nông hộ thu hái sớm tại các vùng thấp tạo thêm thanh khoản cho nhà buôn.\n- Cầu xuất khẩu chững lại: Sàn London (LIFFE) điều chỉnh kỹ thuật sau chuỗi phiên tăng nóng.\n- Cạnh tranh nhà rang: Nhiều xưởng rang xay tung chính sách chiết khấu kích cầu đơn hàng quý 4.\n- Chi phí vận tải giảm: Cước logistics tuyến Tây Nguyên – TP.HCM và Hà Nội giảm nhẹ 3–5%."
+        },
+        {
+          "type": "text",
+          "text": "## Lưu ý nhập hàng cho chủ quán"
+        },
+        {
+          "type": "text",
+          "text": "- Duy trì tồn kho tiêu chuẩn 10–14 ngày (tối đa 15 ngày bán): Vừa tối ưu dòng tiền và chi phí COGS, vừa đảm bảo chất lượng hạt mới rang (degas tốt nhất trong 7–21 ngày) và hạn chế trượt giá.\n- Theo dõi sát nhịp 24–48 giờ tới: Có thể quan sát thêm 1–2 ngày xem giá có điều chỉnh sâu hơn không; nếu giá rang xay kiểm định mốc 160.000 đ/kg không thủng, có thể cân nhắc chốt hợp đồng quý.\n- Không để hụt hàng dịp cuối tuần: Luôn ưu tiên đủ nguyên liệu cho các ngày cao điểm thay vì cố chờ đáy.\n- Ưu tiên xưởng rang có chính sách giá linh hoạt: Chọn đối tác cam kết ổn định biên độ lợi nhuận thay vì thả nổi hoàn toàn theo biến động sàn.\n\nNguồn tham khảo: Chợ Cà Phê (cập nhật ngày 05/12/2026)."
+        }
+      ],
+      "products": []
+    },
+    {
       "id": "tra-oolong-dau-cam-que-sac-do-vang-ruc-ro-ban-xu",
       "category": "Món Trend",
-      "title": "Trà Oolong Dâu Cam Quế: Sắc Đỏ - Vàng rực rỡ bán xuyên suốt dịp Lễ",
+      "title": "Trà Oolong Dâu Cam Quế: Sắc Đỏ - Vàng rực rỡ bán xuyên suốt Noel đến Tết",
       "summary": "Công thức Trà Oolong Dâu Cam Quế chuẩn định lượng ly 500ml với hai tầng màu Đỏ - Vàng nổi bật, vị chua ngọt thanh mát thoảng hương quế ấm, dễ bán xuyên suốt mùa lễ Noel, Tết Tây đến Tết Nguyên Đán.",
       "coverImage": "",
       "readMinutes": 4,
@@ -49,30 +85,9 @@
         {
           "type": "text",
           "text": "- Chuẩn bị cốt trà trước giờ cao điểm: Sau khi ủ nên sốc lạnh nhanh và bảo quản mát 0–4°C, dùng ngon nhất trong ngày để giữ hương thơm và màu trà trong.\n- Kiểm soát hương quế: Chỉ dùng tối đa 5–8 ml syrup quế mỗi ly để hậu vị ấm nhẹ, không bị nồng gắt.\n- Đổi tên linh hoạt theo từng đợt lễ: Giữ nguyên công thức nhưng đổi tên hiển thị trên menu (ví dụ Trà Dâu Cam Quế Giáng Sinh sang Trà Hồng Phát Dâu Cam dịp Tết Nguyên Đán) để làm mới trải nghiệm khách mà không phát sinh thêm nguyên liệu."
-        },
-        {
-          "type": "image",
-          "url": "images/img_1796433235972.jpg",
-          "caption": ""
         }
       ],
-      "products": [
-        {
-          "title": "Quế Cây - Quế Thanh - Quế Khâu 100g",
-          "note": "Giá tham khảo: 35.000đ",
-          "url": "https://s.shopee.vn/7Kz0RCrbPk"
-        },
-        {
-          "title": "Trà Oolong Pha chế Trà Phú Sỹ, Trà Ô Long Bảo Lộc đậm vị, Pha chế trà sữa ô long cực ngon, Gói TH 500 Gram",
-          "note": "Giá tham khảo: 124.000đ",
-          "url": "https://s.shopee.vn/5qACdHRULm"
-        },
-        {
-          "title": "Sinh Tố Trái Cây Vina Mứt Đủ Vị Chai 1 Lít Dùng Cho Pha Chế Và Làm Bánh",
-          "note": "Giá tham khảo: 82.000đ",
-          "url": "https://s.shopee.vn/3LSrfRTV6e"
-        }
-      ]
+      "products": []
     },
     {
       "id": "matcha-dau-sua-dua-mon-3-tang-do-trang-xanh-can-",
@@ -86,6 +101,11 @@
         {
           "type": "text",
           "text": "Cuối năm là thời điểm vàng để quán tung ra một món signature mang không khí lễ hội, nhưng nỗi lo lớn nhất của chủ quán vẫn là: làm sao để món vừa hợp vibe Noel, vừa bán tiếp được dịp Tết Tây lẫn Tết Nguyên Đán mà không bị tồn nguyên liệu? Matcha Dâu Sữa Dừa chính là câu trả lời gọn gàng nhất."
+        },
+        {
+          "type": "image",
+          "url": "images/img_1796351256063.jpg",
+          "caption": ""
         },
         {
           "type": "text",
@@ -118,11 +138,6 @@
         {
           "type": "text",
           "text": "- Đá viên đóng vai trò \"vật cản\" giúp các tầng không hòa lẫn vào nhau, nên luôn cho đủ đá chắc gần đầy ly trước khi rót sữa dừa và matcha.\n- Một nhúm muối tinh cực nhỏ trong lớp sữa dừa giúp đẩy hương dừa thơm béo tự nhiên và cân bằng vị chát nhẹ của matcha mà không cần tăng đường."
-        },
-        {
-          "type": "image",
-          "url": "images/img_1796433322831.jpg",
-          "caption": ""
         }
       ],
       "products": [
