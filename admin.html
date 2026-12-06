@@ -119,6 +119,27 @@
   </div>
 </div>
 
+<!-- Hộp thoại đồng bộ giá hàng loạt từ Shopee Affiliate (không cần Open API) -->
+<div class="modal-bg" id="batchPriceModal">
+  <div class="modal" style="max-width:520px;max-height:90vh;overflow-y:auto">
+    <h3 style="margin:0 0 8px">🔄 Cập nhật giá cả kệ từ Shopee Affiliate</h3>
+    <p style="font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 10px">
+      Dùng trên máy tính khi chưa có Shopee Open API (chỉ mất ~2 phút cho cả 101 món, không cần sửa tay):
+    </p>
+    <div class="block-box" style="font-size:13px;line-height:1.55;margin-bottom:10px">
+      <b>Bước 1:</b> Bấm nút dưới để chép lệnh quét tự động:<br/>
+      <button class="btn-dark btn-sm" style="margin:6px 0" onclick="copyShopeeSyncScript()">📋 Chép lệnh quét giá tự động</button><br/>
+      <b>Bước 2:</b> Sang tab <code>affiliate.shopee.vn</code> đang đăng nhập → nhấn phím <b>F12</b> → chọn thẻ <b>Console</b> → dán lệnh vào & nhấn <b>Enter</b>. Chờ thanh tiến trình chạy xong sẽ hiện khung kết quả.<br/>
+      <b>Bước 3:</b> Dán chuỗi JSON kết quả vào ô dưới đây rồi bấm Áp dụng:
+    </div>
+    <textarea id="batchPriceJsonInput" style="min-height:90px;font-size:12.5px" placeholder='Dán kết quả dạng {"5369221056":"171.000đ", ...} vào đây'></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-primary" style="flex:1" onclick="applyBatchPrices()">🚀 Áp dụng & Lưu lên App</button>
+      <button class="btn-light" onclick="document.getElementById('batchPriceModal').style.display='none'">Đóng</button>
+    </div>
+  </div>
+</div>
+
 <input type="file" id="hiddenImgPicker" accept="image/*" style="display:none" />
 <div class="toast" id="toastBox"></div>
 
@@ -522,11 +543,22 @@ async function delBlogPost(idx) {
   editingPostIdx = null;
   await publishBlog();
 }
+async function bumpMetaVersion(field) {
+  const m = await ghGetJson("meta.json", { shopVersion: 1, blogVersion: 1, sopVersion: 1 });
+  m.shopVersion = parseInt(m.shopVersion) || 1;
+  m.blogVersion = parseInt(m.blogVersion) || 1;
+  m.sopVersion  = parseInt(m.sopVersion)  || 1;
+  m[field] = m[field] + 1;
+  m.updatedAt = new Date().toLocaleDateString("vi-VN");
+  await ghPutFile("meta.json", JSON.stringify(m, null, 2), false, `Bump ${field} to ${m[field]}`);
+}
+
 async function publishBlog() {
   try {
     toast("⏳ Đang xuất bản Blog lên GitHub...", 15000);
     await ghPutFile("blog_posts.json", JSON.stringify(blogData, null, 2), false, "Update blog_posts.json from Mobile Admin");
-    toast("🎉 Đã đăng Blog! Mở lại App để xem ngay!");
+    await bumpMetaVersion("blogVersion");
+    toast("🎉 Đã đăng Blog & cập nhật phiên bản mới!");
     renderBlog();
   } catch (e) { alert(e.message); }
 }
@@ -755,7 +787,8 @@ async function publishSopOverrides() {
   try {
     toast("⏳ Đang lưu thay đổi Công thức lên GitHub...", 15000);
     await ghPutFile("sop_overrides.json", JSON.stringify(sopOver, null, 2), false, "Update sop_overrides.json from Mobile Admin");
-    toast("🎉 Đã cập nhật Công thức! Mở lại App để nhận ngay!");
+    await bumpMetaVersion("sopVersion");
+    toast("🎉 Đã cập nhật Công thức & phiên bản mới!");
     editingDrinkUid = null;
     renderSop();
   } catch (e) { alert(e.message); }
@@ -810,9 +843,12 @@ function renderShop() {
   });
 
   box.innerHTML = `
-    <div class="row-between" style="margin-bottom:10px">
+    <div class="row-between" style="margin-bottom:10px;flex-wrap:wrap">
       <strong>Siêu thị Shopee (${prods.length} món)</strong>
-      <button class="btn-primary btn-sm" onclick="window._shopDraft=null;editingShopIdx=-1;renderShop()">+ Thêm SP</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn-light btn-sm" onclick="openBatchPriceModal()">🔄 Quét lại giá</button>
+        <button class="btn-primary btn-sm" onclick="window._shopDraft=null;editingShopIdx=-1;renderShop()">+ Thêm SP</button>
+      </div>
     </div>
     <input placeholder="🔍 Tìm sản phẩm trong kệ..." value="${esc(shopQuery)}" oninput="shopQuery=this.value;renderShopListOnly()" style="margin-bottom:10px" />
     <div class="pills">
@@ -868,9 +904,70 @@ async function publishShop() {
   try {
     toast("⏳ Đang cập nhật Kệ hàng lên GitHub...", 15000);
     await ghPutFile("shopping_links.json", JSON.stringify(shopData, null, 2), false, "Update shopping_links.json from Mobile Admin");
-    toast("🎉 Đã lưu Kệ hàng Shopee!");
+    await bumpMetaVersion("shopVersion");
+    toast("🎉 Đã lưu Kệ hàng Shopee & nâng phiên bản meta.json!");
     renderShop();
   } catch (e) { alert(e.message); }
+}
+
+function openBatchPriceModal() {
+  document.getElementById("batchPriceJsonInput").value = "";
+  document.getElementById("batchPriceModal").style.display = "flex";
+}
+
+function copyShopeeSyncScript() {
+  const numericIds = (shopData.products || []).map(p => String(p.id || "").trim()).filter(id => /^\d{6,}$/.test(id));
+  const script = `(async()=>{
+  if(!location.hostname.includes('affiliate.shopee.vn')){alert('Hãy mở trang affiliate.shopee.vn trước rồi mới chạy lệnh này nhé!');return;}
+  const ids=${JSON.stringify(numericIds)};
+  const resMap={};
+  const box=document.createElement('div');
+  box.style='position:fixed;top:16px;right:16px;z-index:999999;background:#3C2415;color:#fff;padding:14px 18px;border-radius:14px;font:14px sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:360px';
+  document.body.appendChild(box);
+  const ifr=document.createElement('iframe');
+  ifr.style='width:900px;height:600px;position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none';
+  document.body.appendChild(ifr);
+  for(let i=0;i<ids.length;i++){
+    const id=ids[i];
+    box.textContent='🔄 Đang đọc giá '+(i+1)+'/'+ids.length+' (ID '+id+')...';
+    ifr.src='https://affiliate.shopee.vn/offer/product_offer/'+id;
+    await new Promise(r=>setTimeout(r,2200));
+    try{
+      const href=ifr.contentWindow.location.href||'';
+      if(href.includes('verify')||href.includes('captcha')){alert('Shopee yêu cầu xác minh, tạm dừng tại món '+(i+1));break;}
+      const txt=(ifr.contentDocument.body&&ifr.contentDocument.body.innerText)||'';
+      const m=txt.match(/₫\\s*([0-9][0-9.,]*)/);
+      if(m&&m[1]){resMap[id]=m[1].replace(/,/g,'.')+'đ';}
+    }catch(e){}
+  }
+  ifr.remove();
+  const out=JSON.stringify(resMap);
+  box.innerHTML='<b>✅ Đã đọc xong '+Object.keys(resMap).length+'/'+ids.length+' món!</b><br/><small>Bấm nút dưới để chép kết quả rồi dán về trang Quản trị:</small><textarea style="width:100%;height:70px;margin-top:6px;border-radius:8px;padding:6px;font-size:11px;color:#000">'+out+'</textarea><button id="cpBtnPb" style="margin-top:6px;padding:8px 12px;border:none;border-radius:8px;background:#A46334;color:#fff;font-weight:700;cursor:pointer;width:100%">📋 Chép kết quả</button>';
+  document.getElementById('cpBtnPb').onclick=()=>{navigator.clipboard.writeText(out);document.getElementById('cpBtnPb').textContent='✅ Đã chép! Quay lại trang Quản trị để dán';};
+})();`;
+  navigator.clipboard.writeText(script).then(
+    () => toast("✅ Đã chép lệnh quét giá! Hãy sang tab affiliate.shopee.vn dán vào Console (F12)"),
+    () => prompt("Chép đoạn lệnh sau:", script)
+  );
+}
+
+async function applyBatchPrices() {
+  const raw = document.getElementById("batchPriceJsonInput").value.trim();
+  if (!raw) { alert("Vui lòng dán chuỗi JSON kết quả vào ô trước nhé!"); return; }
+  let map;
+  try { map = JSON.parse(raw); } catch (e) { alert("Dữ liệu dán vào không đúng định dạng JSON!"); return; }
+  let changed = 0, checked = 0;
+  (shopData.products || []).forEach(p => {
+    const newPrice = map[String(p.id || "").trim()];
+    if (newPrice) {
+      checked++;
+      if (p.price !== newPrice) { p.price = newPrice; changed++; }
+    }
+  });
+  document.getElementById("batchPriceModal").style.display = "none";
+  if (checked === 0) { alert("Không khớp mã sản phẩm nào trong dữ liệu vừa dán."); return; }
+  await publishShop();
+  alert(`Đã kiểm tra ${checked} sản phẩm, cập nhật giá mới cho ${changed} sản phẩm thay đổi và đẩy lên GitHub thành công!`);
 }
 
 initLoad();
