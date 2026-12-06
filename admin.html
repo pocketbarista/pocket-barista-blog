@@ -91,7 +91,10 @@
 
 <header>
   <h1>☕ Quản Trị Pocket Barista</h1>
-  <button class="token-btn" id="tokenBtn" onclick="openTokenModal()">🔑 Cài mã khoá</button>
+  <div style="display:flex;gap:6px;align-items:center">
+    <button class="token-btn" onclick="openFeedbackConfigModal()">💬 Góp ý</button>
+    <button class="token-btn" id="tokenBtn" onclick="openTokenModal()">🔑 Cài mã khoá</button>
+  </div>
 </header>
 
 <div class="tabs">
@@ -140,7 +143,27 @@
   </div>
 </div>
 
+<!-- Hộp thoại kết nối nhận Góp ý người dùng qua Google Form (1 chạm) -->
+<div class="modal-bg" id="feedbackConfigModal">
+  <div class="modal" style="max-width:500px;max-height:90vh;overflow-y:auto">
+    <h3 style="margin:0 0 8px">💬 Cài đặt nơi nhận Góp ý từ App</h3>
+    <div id="fbCurrentStatus" style="font-size:12.5px;margin-bottom:10px;padding:8px 10px;border-radius:10px;background:var(--cream)"></div>
+    <div class="block-box" style="font-size:12.5px;line-height:1.55;margin-bottom:10px">
+      <b>Cách tạo bảng nhận Góp ý miễn phí trong 1 phút:</b><br/>
+      1. Vào <code>forms.google.com</code> tạo 1 biểu mẫu gồm <b>3 câu Trả lời ngắn</b> theo thứ tự: <i>Chủ đề</i> → <i>Nội dung góp ý</i> → <i>Liên hệ</i> (bấm tab Câu trả lời → Liên kết với Trang tính để xem dạng Excel).<br/>
+      2. Bấm dấu <b>⋮</b> góc trên phải Google Form → chọn <b>Tạo đường liên kết được điền trước (Get pre-filled link)</b> → gõ thử chữ <code>a</code>, <code>b</code>, <code>c</code> vào 3 ô → bấm <b>Tạo liên kết</b> → <b>Sao chép liên kết</b>.<br/>
+      3. Dán liên kết vừa chép vào ô dưới đây rồi bấm Lưu:
+    </div>
+    <input id="fbPrefillInput" placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&entry.123=a..." />
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn-primary" style="flex:1" onclick="saveFeedbackConfig()">Lưu kết nối Góp ý</button>
+      <button class="btn-light" onclick="document.getElementById('feedbackConfigModal').style.display='none'">Đóng</button>
+    </div>
+  </div>
+</div>
+
 <input type="file" id="hiddenImgPicker" accept="image/*" style="display:none" />
+<input type="file" id="hiddenVidPicker" accept="video/mp4,video/*" style="display:none" />
 <div class="toast" id="toastBox"></div>
 
 <script>
@@ -167,6 +190,7 @@ let editingShopIdx = null;   // null = danh sách, >=0 hoặc -1 = thêm/sửa S
 let shopCatFilter = "all";
 let shopQuery = "";
 let imgPickCallback = null;
+let vidPickCallback = null;
 
 function getToken() { return (localStorage.getItem("pb_gh_token") || "").trim(); }
 function updateTokenBtn() {
@@ -287,6 +311,46 @@ document.getElementById("hiddenImgPicker").addEventListener("change", async (e) 
     cb(fname);
   } catch (err) {
     alert("Không tải được ảnh: " + err.message);
+  }
+});
+
+// Chọn Video ngắn (.mp4 <= 15 MB) từ điện thoại -> Đẩy thẳng lên thư mục videos/ của GitHub!
+function pickAndUploadVideo(cb) {
+  if (!getToken()) { openTokenModal(); return; }
+  vidPickCallback = cb;
+  const inp = document.getElementById("hiddenVidPicker");
+  inp.value = "";
+  inp.click();
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+document.getElementById("hiddenVidPicker").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (!f || !vidPickCallback) return;
+  const mb = (f.size / (1024 * 1024)).toFixed(1);
+  if (f.size > 15 * 1024 * 1024) {
+    alert(`Video này nặng ${mb} MB (vượt mức khuyến nghị 15 MB).\nBạn hãy cắt ngắn khoảng 5–20 giây (hoặc chọn độ phân giải HD 720p) để người dùng tải mượt và tiết kiệm kho nhé!`);
+    return;
+  }
+  toast(`⏳ Đang tải video (${mb} MB) lên GitHub...`, 45000);
+  try {
+    const buf = await f.arrayBuffer();
+    const b64 = arrayBufferToBase64(buf);
+    const fname = `videos/vid_${Date.now()}.mp4`;
+    await ghPutFile(fname, b64, true, `Upload short video ${fname}`);
+    toast("✅ Đã tải video ngắn lên thành công!");
+    vidPickCallback(fname);
+  } catch (err) {
+    alert("Không tải được video: " + err.message);
   }
 });
 
@@ -418,7 +482,7 @@ function renderBlog() {
       <label>Đoạn tóm tắt mở đầu (Sapo)</label>
       <textarea style="min-height:68px" oninput="blogData.posts[${editingPostIdx}].summary=this.value">${esc(p.summary||'')}</textarea>
 
-      <label>Nội dung bài báo (Chữ & Ảnh xen kẽ)</label>
+      <label>Nội dung bài báo (Chữ, Ảnh & Video ngắn xen kẽ)</label>
       ${p.blocks.map((b, k) => b.type === "image" ? `
         <div class="block-box">
           <div class="row-between" style="margin-bottom:6px">
@@ -435,6 +499,23 @@ function renderBlog() {
             <button class="btn-light btn-sm" style="white-space:nowrap" onclick="uploadForBlogBlock(${k})">📷 Chọn ảnh</button>
           </div>
           <input value="${esc(b.caption||'')}" placeholder="Chú thích nghiêng dưới ảnh (tuỳ chọn)" oninput="blogData.posts[${editingPostIdx}].blocks[${k}].caption=this.value" />
+        </div>
+      ` : b.type === "video" ? `
+        <div class="block-box">
+          <div class="row-between" style="margin-bottom:6px">
+            <strong style="font-size:12px;color:var(--caramel)">🎬 VIDEO NGẮN #${k+1}</strong>
+            <div>
+              <button class="btn-outline btn-sm" onclick="moveBlogBlock(${k},-1)">↑</button>
+              <button class="btn-outline btn-sm" onclick="moveBlogBlock(${k},1)">↓</button>
+              <button class="btn-danger btn-sm" onclick="pRemoveBlock(${k})">✕</button>
+            </div>
+          </div>
+          ${b.url ? `<video src="${esc(resolveImg(b.url))}" controls playsinline style="width:100%;border-radius:10px;margin-bottom:6px;max-height:250px;background:#000"></video>` : ''}
+          <div style="display:flex;gap:6px;margin-bottom:6px">
+            <input value="${esc(b.url||'')}" placeholder="Link video .mp4..." oninput="blogData.posts[${editingPostIdx}].blocks[${k}].url=this.value" />
+            <button class="btn-light btn-sm" style="white-space:nowrap" onclick="uploadVideoForBlogBlock(${k})">🎬 Đổi clip</button>
+          </div>
+          <input value="${esc(b.caption||'')}" placeholder="Chú thích dưới video (tuỳ chọn)" oninput="blogData.posts[${editingPostIdx}].blocks[${k}].caption=this.value" />
         </div>
       ` : `
         <div class="block-box">
@@ -453,7 +534,8 @@ function renderBlog() {
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="btn-light btn-sm" onclick="addBlogBlock('text')">📝 + Đoạn văn</button>
         <button class="btn-light btn-sm" onclick="addBlogBlock('head')">📌 + Tiêu đề phụ</button>
-        <button class="btn-primary btn-sm" onclick="addBlogPhotoFromPhone()">📷 + Chèn ảnh từ máy</button>
+        <button class="btn-primary btn-sm" onclick="addBlogPhotoFromPhone()">📷 + Chèn ảnh</button>
+        <button class="btn-dark btn-sm" onclick="addBlogVideoFromPhone()">🎬 + Chèn Video ngắn</button>
       </div>
 
       <label style="margin-top:16px">🛒 Đính kèm sản phẩm Shopee cuối bài</label>
@@ -520,6 +602,18 @@ function addBlogPhotoFromPhone() {
 }
 function uploadForBlogBlock(k) {
   pickAndUploadImage(1080, (fname) => {
+    blogData.posts[editingPostIdx].blocks[k].url = fname;
+    renderBlog();
+  });
+}
+function addBlogVideoFromPhone() {
+  pickAndUploadVideo((fname) => {
+    blogData.posts[editingPostIdx].blocks.push({ type: "video", url: fname, caption: "" });
+    renderBlog();
+  });
+}
+function uploadVideoForBlogBlock(k) {
+  pickAndUploadVideo((fname) => {
     blogData.posts[editingPostIdx].blocks[k].url = fname;
     renderBlog();
   });
@@ -666,6 +760,14 @@ function renderSop() {
         <button class="btn-primary btn-sm" style="white-space:nowrap" onclick="uploadDrinkPhoto('${esc(d.uid)}')">📷 Đổi ảnh mới</button>
       </div>
 
+      <label>🎬 Video thao tác ngắn (.mp4, tuỳ chọn — dưới 15MB)</label>
+      ${d.video ? `<video src="${esc(resolveImg(d.video))}" controls playsinline style="width:100%;max-height:220px;border-radius:12px;background:#000;margin-bottom:8px"></video>` : ''}
+      <div style="display:flex;gap:8px">
+        <input value="${esc(d.video || '')}" oninput="getOverDrink('${esc(d.uid)}').video=this.value" placeholder="Chưa gắn video (bấm nút bên phải để tải clip ngắn)..." />
+        <button class="btn-dark btn-sm" style="white-space:nowrap" onclick="uploadDrinkVideo('${esc(d.uid)}')">🎬 Chọn clip</button>
+        ${d.video ? `<button class="btn-danger btn-sm" onclick="getOverDrink('${esc(d.uid)}').video='';renderSop()">✕</button>` : ''}
+      </div>
+
       ${["S","M","L"].map(szKey => {
         const sz = d.sizes[szKey];
         return `
@@ -741,6 +843,57 @@ function uploadDrinkPhoto(uid) {
     getOverDrink(uid).image = fname;
     renderSop();
   });
+}
+function uploadDrinkVideo(uid) {
+  pickAndUploadVideo((fname) => {
+    getOverDrink(uid).video = fname;
+    renderSop();
+  });
+}
+
+async function openFeedbackConfigModal() {
+  const m = await ghGetJson("meta.json", {});
+  const fb = m.feedback || {};
+  const st = document.getElementById("fbCurrentStatus");
+  if (fb.formUrl && fb.entryMsg) {
+    st.innerHTML = `🟢 <b>Đã kết nối Google Form!</b><br/><span style="color:var(--muted);word-break:break-all">${esc(fb.formUrl)}</span>`;
+  } else {
+    st.innerHTML = `🟡 <b>Chưa kết nối Google Form.</b> (Các góp ý gửi trên App hiện đang được cất giữ an toàn trong máy người dùng, ngay khi bạn dán link Form vào đây là sẽ tự đồng bộ về!).`;
+  }
+  document.getElementById("fbPrefillInput").value = "";
+  document.getElementById("feedbackConfigModal").style.display = "flex";
+}
+
+async function saveFeedbackConfig() {
+  const raw = document.getElementById("fbPrefillInput").value.trim();
+  const idMatch = raw.match(/\/forms\/d\/e\/([^\/?#]+)/);
+  const entries = [...raw.matchAll(/entry\.(\d+)/g)].map(x => "entry." + x[1]);
+  const uniqEntries = [...new Set(entries)];
+  if (!idMatch || uniqEntries.length === 0) {
+    alert("Link chưa đúng định dạng 'Đường liên kết được điền trước' (cần có /forms/d/e/... và entry.xxxx).\nHãy làm theo Bước 2 trong hướng dẫn trên nhé!");
+    return;
+  }
+  const formUrl = `https://docs.google.com/forms/d/e/${idMatch[1]}/formResponse`;
+  let entryTopic = "", entryMsg = "", entryContact = "";
+  if (uniqEntries.length === 1) {
+    entryMsg = uniqEntries[0];
+  } else if (uniqEntries.length === 2) {
+    entryTopic = uniqEntries[0];
+    entryMsg = uniqEntries[1];
+  } else {
+    entryTopic = uniqEntries[0];
+    entryMsg = uniqEntries[1];
+    entryContact = uniqEntries[2];
+  }
+  try {
+    toast("⏳ Đang lưu cấu hình Góp ý lên GitHub...", 15000);
+    const m = await ghGetJson("meta.json", { shopVersion: 1, blogVersion: 1, sopVersion: 1 });
+    m.feedback = { formUrl, entryTopic, entryMsg, entryContact };
+    m.updatedAt = new Date().toLocaleDateString("vi-VN");
+    await ghPutFile("meta.json", JSON.stringify(m, null, 2), false, "Configure Google Form feedback endpoint");
+    document.getElementById("feedbackConfigModal").style.display = "none";
+    toast("🎉 Đã kết nối nhận Góp ý Google Form thành công!");
+  } catch (e) { alert(e.message); }
 }
 function addNewDrink() {
   const firstCat = (sopBase.categories || [])[0] || { id: "01_ca_phe", name: "Cà phê" };
