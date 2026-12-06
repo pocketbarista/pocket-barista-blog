@@ -917,36 +917,64 @@ function openBatchPriceModal() {
 
 function copyShopeeSyncScript() {
   const numericIds = (shopData.products || []).map(p => String(p.id || "").trim()).filter(id => /^\d{6,}$/.test(id));
-  const script = `(async()=>{
+  const body = String.raw`
   if(!location.hostname.includes('affiliate.shopee.vn')){alert('Hãy mở trang affiliate.shopee.vn trước rồi mới chạy lệnh này nhé!');return;}
-  const ids=${JSON.stringify(numericIds)};
+  let stopped=false;
   const resMap={};
+  const oldBox=document.getElementById('pbSyncBox'); if(oldBox) oldBox.remove();
   const box=document.createElement('div');
-  box.style='position:fixed;top:16px;right:16px;z-index:999999;background:#3C2415;color:#fff;padding:14px 18px;border-radius:14px;font:14px sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:360px';
+  box.id='pbSyncBox';
+  box.style='position:fixed;top:14px;left:14px;z-index:999999;background:#3C2415;color:#fff;padding:14px 16px;border-radius:16px;font:13.5px system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.4);width:350px';
+  box.innerHTML='<div id="pbSyncStatus" style="font-weight:700;margin-bottom:6px">🔄 Đang khởi động...</div><div id="pbSyncLast" style="font-size:12px;color:#F9ECDC;margin-bottom:8px">Giữ yên tab này trên màn hình nhé...</div><iframe id="pbSyncIfr" style="width:100%;height:150px;border:none;border-radius:10px;background:#fff"></iframe><button id="pbStopBtn" style="margin-top:8px;padding:7px 10px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:transparent;color:#fff;font-size:12px;cursor:pointer;width:100%">⏹ Dừng sớm & lấy kết quả đã quét</button>';
   document.body.appendChild(box);
-  const ifr=document.createElement('iframe');
-  ifr.style='width:900px;height:600px;position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none';
-  document.body.appendChild(ifr);
+  document.getElementById('pbStopBtn').onclick=()=>{stopped=true;};
+  const statusEl=document.getElementById('pbSyncStatus');
+  const lastEl=document.getElementById('pbSyncLast');
+  const ifr=document.getElementById('pbSyncIfr');
   for(let i=0;i<ids.length;i++){
+    if(stopped) break;
     const id=ids[i];
-    box.textContent='🔄 Đang đọc giá '+(i+1)+'/'+ids.length+' (ID '+id+')...';
+    statusEl.textContent='🔄 Đang quét món '+(i+1)+'/'+ids.length+' (Đã lấy: '+Object.keys(resMap).length+')';
+    ifr.src='about:blank';
+    await new Promise(r=>setTimeout(r,80));
     ifr.src='https://affiliate.shopee.vn/offer/product_offer/'+id;
-    await new Promise(r=>setTimeout(r,2200));
-    try{
-      const href=ifr.contentWindow.location.href||'';
-      if(href.includes('verify')||href.includes('captcha')){alert('Shopee yêu cầu xác minh, tạm dừng tại món '+(i+1));break;}
-      const txt=(ifr.contentDocument.body&&ifr.contentDocument.body.innerText)||'';
-      const m=txt.match(/₫\\s*([0-9][0-9.,]*)/);
-      if(m&&m[1]){resMap[id]=m[1].replace(/,/g,'.')+'đ';}
-    }catch(e){}
+    let foundPrice=null;
+    const t0=Date.now();
+    while(Date.now()-t0<10000 && !stopped){
+      await new Promise(r=>setTimeout(r,350));
+      try{
+        const href=ifr.contentWindow.location.href||'';
+        if(href.includes('verify')||href.includes('captcha')){stopped=true;alert('Shopee yêu cầu xác minh, tạm dừng và giữ nguyên kết quả đã quét!');break;}
+        const doc=ifr.contentDocument;
+        if(!doc||!doc.body||!href.includes(id)) continue;
+        const fullTxt=doc.body.innerText||doc.body.textContent||'';
+        const headTxt=fullTxt.split(/Offer Details|Chi tiết ưu đãi|Commission/i)[0]||fullTxt;
+        const m=headTxt.match(/₫\s*([1-9][0-9.,]*)/);
+        if(m&&m[1]){
+          foundPrice=m[1].replace(/,/g,'.')+'đ';
+          break;
+        }
+      }catch(e){}
+    }
+    if(foundPrice){
+      resMap[id]=foundPrice;
+      lastEl.textContent='✓ ID '+id+' → '+foundPrice;
+    } else {
+      lastEl.textContent='⚠️ Bỏ qua ID '+id+' (chưa hiện giá)';
+    }
+    await new Promise(r=>setTimeout(r,300));
   }
   ifr.remove();
+  const stopBtn=document.getElementById('pbStopBtn'); if(stopBtn) stopBtn.remove();
   const out=JSON.stringify(resMap);
-  box.innerHTML='<b>✅ Đã đọc xong '+Object.keys(resMap).length+'/'+ids.length+' món!</b><br/><small>Bấm nút dưới để chép kết quả rồi dán về trang Quản trị:</small><textarea style="width:100%;height:70px;margin-top:6px;border-radius:8px;padding:6px;font-size:11px;color:#000">'+out+'</textarea><button id="cpBtnPb" style="margin-top:6px;padding:8px 12px;border:none;border-radius:8px;background:#A46334;color:#fff;font-weight:700;cursor:pointer;width:100%">📋 Chép kết quả</button>';
+  statusEl.innerHTML='✅ Hoàn tất! Đọc được '+Object.keys(resMap).length+'/'+ids.length+' món';
+  lastEl.innerHTML='Bấm nút cam bên dưới để chép rồi dán về trang Quản trị:<textarea style="width:100%;height:76px;margin-top:6px;border-radius:8px;padding:6px;font-size:11px;color:#000">'+out+'</textarea><button id="cpBtnPb" style="margin-top:6px;padding:9px 12px;border:none;border-radius:8px;background:#A46334;color:#fff;font-weight:700;cursor:pointer;width:100%">📋 Chép kết quả ('+Object.keys(resMap).length+' món)</button><button id="closeBtnPb" style="margin-top:6px;padding:6px;border:none;border-radius:8px;background:rgba(255,255,255,.15);color:#fff;font-size:12px;cursor:pointer;width:100%">Đóng khung này</button>';
   document.getElementById('cpBtnPb').onclick=()=>{navigator.clipboard.writeText(out);document.getElementById('cpBtnPb').textContent='✅ Đã chép! Quay lại trang Quản trị để dán';};
-})();`;
+  document.getElementById('closeBtnPb').onclick=()=>box.remove();
+`;
+  const script = `(async()=>{const ids=${JSON.stringify(numericIds)};${body}})();`;
   navigator.clipboard.writeText(script).then(
-    () => toast("✅ Đã chép lệnh quét giá! Hãy sang tab affiliate.shopee.vn dán vào Console (F12)"),
+    () => toast("✅ Đã chép lệnh quét mới! Sang tab affiliate.shopee.vn dán vào Console (F12)"),
     () => prompt("Chép đoạn lệnh sau:", script)
   );
 }
