@@ -2,5 +2,11 @@
   "shopVersion": 3,
   "blogVersion": 7,
   "sopVersion": 2,
-  "updatedAt": "7/12/2026"
+  "updatedAt": "7/12/2026",
+  "feedback": {
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSe26ZwUVwYXJk3tR6vvQAtO98cyjt8uOqj3Jlg7HpPGGyPhmQ/formResponse",
+    "entryTopic": "entry.2034287903",
+    "entryMsg": "entry.116973246",
+    "entryContact": "entry.417694155"
+  }
 }
