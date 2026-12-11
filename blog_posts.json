@@ -2,6 +2,50 @@
   "disclosure": "Liên kết tiếp thị: khi bạn mua sắm qua các kệ hàng gợi ý trong bài, Pocket Barista có thể nhận một khoản hoa hồng nhỏ từ Shopee mà giá bạn trả không thay đổi.",
   "posts": [
     {
+      "id": "matcha-da-xay-sac-xanh-giang-sinh-dam-vi-tra-beo",
+      "category": "Món Trend",
+      "title": "Matcha Đá Xay: Sắc xanh Giáng Sinh đậm vị trà béo mịn (Cost từ 14.500đ)",
+      "summary": "Công thức Matcha Đá Xay chuẩn định lượng ly 500ml kết hợp bột Ô Long Matcha thơm đậm cùng kem béo mịn và lớp kem xịt Topping Gold, có 2 phiên bản không thạch (14.500đ) và có thạch (15.000đ) cho menu mùa Giáng Sinh.",
+      "coverImage": "",
+      "readMinutes": 4,
+      "date": "11/12/2026",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "## Điểm nổi bật & giá cost tham khảo"
+        },
+        {
+          "type": "text",
+          "text": "- Tông xanh – trắng chuẩn vibe Noel: Màu xanh matcha dịu mắt kết hợp bông kem trắng tuyết tạo hình ảnh cây thông Giáng Sinh tự nhiên, cực kỳ hút khách trẻ và dân văn phòng.\n- Hai lựa chọn giá cost (ly 500ml, nguồn Vinbar): Bản không thạch khoảng 14.500đ/ly; bản thêm 6 miếng thạch khoảng 15.000đ/ly."
+        },
+        {
+          "type": "text",
+          "text": "## Định lượng nguyên liệu (Ly 500ml)"
+        },
+        {
+          "type": "text",
+          "text": "- Sữa tươi không đường: 40 ml\n- Bột Ô Long Matcha Lộc Phát: 6 g\n- Bột béo B'One (hoặc Kievit): 10 g\n- Bột C-Frappe: 8 g\n- Sữa đặc: 20 ml\n- Nước đường Hàn Quốc: 10 ml\n- Kem béo thực vật Rich's: 20 ml\n- Siro trà xanh Golden Farm: 20 ml\n- Đá bi: 1 ly đầy\n- Thạch (tùy chọn): 6 miếng thạch (cho bản có thạch)\n- Kem tươi bình xịt gas: 400 ml Topping Gold + 1 viên gas làm kem"
+        },
+        {
+          "type": "text",
+          "text": "## Các bước làm kem & pha chế"
+        },
+        {
+          "type": "text",
+          "text": "1. Chuẩn bị kem xịt: Rót 400 ml Topping Gold vào bình xịt kem, nạp viên gas rồi lắc đều tay 100–140 cái cho kem bông mịn, giữ lạnh trước khi dùng.\n2. Xay đá xay: Cho sữa tươi, bột Ô Long Matcha, bột béo, bột C-Frappe, sữa đặc, nước đường, kem béo Rich's, siro trà xanh và 1 ly đá bi vào máy xay sinh tố xay đến khi hỗn hợp nhuyễn mịn, không còn đá dăm.\n3. Lên ly & trang trí: Rót đá xay ra ly 500ml (nếu làm bản có thạch thì xếp thêm 6 miếng thạch vào ly), xịt 1 bông kem tươi cao trên mặt rồi rắc nhẹ bột matcha hoặc rưới thêm ít siro matcha để hoàn thiện."
+        },
+        {
+          "type": "text",
+          "text": "## Mẹo vận hành cho quầy bar"
+        },
+        {
+          "type": "text",
+          "text": "- Giữ bình kem xịt Topping Gold luôn lạnh trong tủ mát giữa các lượt order để bông kem đứng dáng đẹp, không bị tách nước.\n- Rây nhẹ bột matcha qua lưới mịn khi rắc lên mặt kem giúp màu xanh phủ đều, không bị vón cục.\n\nNguồn tham khảo: Vinbar."
+        }
+      ],
+      "products": []
+    },
+    {
       "id": "bang-lang-tim-da-xay-khoai-lang-tim-com-dua-beo-",
       "category": "Món Trend",
       "title": "Bằng Lăng Tím Đá Xay: Khoai lang tím cơm dừa béo bùi, giá cost chỉ 8.800đ",
