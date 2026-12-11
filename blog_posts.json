@@ -2,6 +2,27 @@
   "disclosure": "Liên kết tiếp thị: khi bạn mua sắm qua các kệ hàng gợi ý trong bài, Pocket Barista có thể nhận một khoản hoa hồng nhỏ từ Shopee mà giá bạn trả không thay đổi.",
   "posts": [
     {
+      "id": "6-nhom-tra-thuong-gap-trong-pha-che",
+      "category": "Mẹo Nguyên Liệu",
+      "title": "6 nhóm trà thường gặp trong pha chế",
+      "summary": "",
+      "coverImage": "",
+      "readMinutes": 3,
+      "date": "11/12/2026",
+      "blocks": [
+        {
+          "type": "text",
+          "text": ""
+        },
+        {
+          "type": "video",
+          "url": "videos/vid_1796998176053.mp4",
+          "caption": ""
+        }
+      ],
+      "products": []
+    },
+    {
       "id": "matcha-da-xay-sac-xanh-giang-sinh-dam-vi-tra-beo",
       "category": "Món Trend",
       "title": "Matcha Đá Xay: Sắc xanh Giáng Sinh đậm vị trà béo mịn (Cost từ 14.500đ)",
