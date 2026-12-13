@@ -2,6 +2,50 @@
   "disclosure": "Liên kết tiếp thị: khi bạn mua sắm qua các kệ hàng gợi ý trong bài, Pocket Barista có thể nhận một khoản hoa hồng nhỏ từ Shopee mà giá bạn trả không thay đổi.",
   "posts": [
     {
+      "id": "sua-tuoi-tran-chau-duong-den-da-xay-phien-ban-ma",
+      "category": "Món Trend",
+      "title": "Sữa Tươi Trân Châu Đường Đen Đá Xay: Phiên bản mát lạnh phủ macchiato (Cost 11.000đ)",
+      "summary": "Công thức Sữa Tươi Trân Châu Đường Đen Đá Xay chuẩn định lượng ly 500ml kết hợp trân châu đen dẻo thơm đường nâu, lớp kem macchiato mặn béo và đá xay đường đen mát lạnh, giá cost chỉ 11.000đ/ly cho menu Giáng Sinh.",
+      "coverImage": "",
+      "readMinutes": 4,
+      "date": "13/12/2026",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "## Điểm nổi bật & giá cost tham khảo"
+        },
+        {
+          "type": "text",
+          "text": "- Làm mới món \"best-seller\" quen thuộc: Nâng cấp sữa tươi trân châu đường đen thành phiên bản đá xay sánh mịn kết hợp lớp kem macchiato muối biển béo nhẹ, tạo cảm giác mới lạ nhưng cực kỳ dễ chốt đơn.\n- Tối ưu chi phí vận hành: Mẻ trân châu và kem macchiato đánh sẵn dùng xuyên ca giúp giá cost chỉ khoảng 11.000đ/ly 500ml (nguồn Vinbar)."
+        },
+        {
+          "type": "text",
+          "text": "## Định lượng nguyên liệu (Ly 500ml & mẻ chuẩn bị)"
+        },
+        {
+          "type": "text",
+          "text": "- Mẻ nấu trân châu đen: 400 g trân châu đen + 2 lít nước sôi + 100 g đường nâu Hàn Quốc.\n- Mẻ kem Macchiato: 300 ml sữa tươi không đường + 80 ml Topping Base + 200 ml kem béo Rich's + 20 ml bột Frappe + 30 ml bột muối biển tạo màng vị Vani + 60 ml bột béo B'One + 3–5 ml muối ăn.\n- Phần đá xay (1 ly 500ml): 1 ly đá bi + 40 ml kem béo Rich's + 25 ml sốt đường nâu Euro Deli/Lofaco + 20 ml nước lọc + 1 ít muối.\n- Phần lên ly (1 ly 500ml): 1 vá trân châu đen + 80 ml kem Macchiato + 5 ml sốt đường đen (rưới quanh thành ly)."
+        },
+        {
+          "type": "text",
+          "text": "## Các bước sơ chế & pha chế"
+        },
+        {
+          "type": "text",
+          "text": "1. Nấu trân châu đường nâu: Đun sôi 2 lít nước, cho 400 g trân châu đen vào nấu lửa lớn 40 phút rồi đậy nắp ủ thêm 30 phút. Xả sạch, để ráo và trộn tan đều cùng 100 g đường nâu Hàn Quốc.\n2. Đánh kem Macchiato: Cho toàn bộ nguyên liệu mẻ Macchiato vào cối đánh mức 3 trong 2 phút, sau đó tăng mức 5 thêm 2–4 phút đến khi kem bông hơi cứng, bảo quản mát.\n3. Xay nền đá xay đường đen: Cho 1 ly đá bi, 40 ml kem béo Rich's, 25 ml sốt đường nâu, 20 ml nước lọc và 1 ít muối vào máy xay nhuyễn mịn.\n4. Lên ly tạo vân: Cho 1 vá trân châu đen vào đáy ly 500ml, thêm 80 ml kem Macchiato và rưới 5 ml sốt đường đen quanh thành ly tạo vân hổ đẹp mắt, sau đó rót đầy phần đá xay lên trên là hoàn thành."
+        },
+        {
+          "type": "text",
+          "text": "## Mẹo vận hành cho quầy bar"
+        },
+        {
+          "type": "text",
+          "text": "- Giữ trân châu đen ở nhiệt độ ấm nhẹ (tránh để tủ lạnh làm cứng lõi) và dùng hết trong 4–6 tiếng để giữ độ dẻo thơm.\n- Rưới 5 ml sốt đường đen sát thành ly ngay trước khi rót đá xay để vân đường hiện rõ sắc nét, thu hút khi giao khách hoặc chụp ảnh menu.\n\nNguồn tham khảo: Vinbar."
+        }
+      ],
+      "products": []
+    },
+    {
       "id": "atiso-da-xay-kem-matcha-sac-do-xanh-chuan-giang-",
       "category": "Món Trend",
       "title": "Atiso Đá Xay Kem Matcha: Sắc đỏ – xanh chuẩn Giáng Sinh, chua ngọt lạ miệng (Cost 13.200đ)",
