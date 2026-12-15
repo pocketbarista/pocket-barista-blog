@@ -2,6 +2,42 @@
   "disclosure": "Liên kết tiếp thị: khi bạn mua sắm qua các kệ hàng gợi ý trong bài, Pocket Barista có thể nhận một khoản hoa hồng nhỏ từ Shopee mà giá bạn trả không thay đổi.",
   "posts": [
     {
+      "id": "gia-ca-phe-ngay-15-12-2026-tang-nhe-tro-lai-quan",
+      "category": "Tin Tức F&B",
+      "title": "Giá cà phê ngày 15/12/2026 tăng nhẹ trở lại quanh mốc 70.100đ/kg: Lưu ý nhập hàng cho chủ quán",
+      "summary": "Sáng 15/12/2026, giá cà phê nhân xô Tây Nguyên tăng nhẹ 200–300 đ/kg về bình quân 70.100 đ/kg; cà phê hạt rang xay bình quân tăng 400 đ lên 151.200 đ/kg. Cập nhật chi tiết từng vùng và lưu ý tối ưu chi phí cho chủ quán.",
+      "coverImage": "",
+      "readMinutes": 3,
+      "date": "15/12/2026",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "## Giá cà phê trong nước theo vùng (15/12/2026)"
+        },
+        {
+          "type": "text",
+          "text": "Cập nhật lúc 09:23 sáng 15/12/2026 từ Chợ Cà Phê, giá cà phê nhân xô nội địa bình quân đạt 70.100 đ/kg (tăng 300 đ/kg, tương đương +0,43% so với hôm qua). Mức giá cụ thể tại các tỉnh Tây Nguyên:\n- Đắk Nông: 70.200 đ/kg (tăng 200 đ/kg)\n- Đắk Lắk: 70.000 đ/kg (tăng 200 đ/kg)\n- Gia Lai: 70.000 đ/kg (tăng 300 đ/kg)\n- Lâm Đồng: 69.300 đ/kg (tăng 300 đ/kg)\nỞ phân khúc thành phẩm, giá cà phê hạt rang xay bình quân đạt 151.200 đ/kg (tăng 400 đ/kg, +0,27%), biên độ tham chiếu 151.200 – 287.500 đ/kg (Robusta S18 Clean ở mức 151.200 đ/kg, tăng 400 đ)."
+        },
+        {
+          "type": "text",
+          "text": "## Diễn biến thị trường & yếu tố tác động"
+        },
+        {
+          "type": "text",
+          "text": "- Giá nhân xô đầu vụ tăng nhẹ trở lại quanh mốc 70.100 đ/kg khi nguồn cung mới bắt đầu vào giai đoạn kiểm định tại Đắk Lắk, Gia Lai, Lâm Đồng, song biên độ dao động đã hạ nhiệt hơn so với tuần trước.\n- Tâm lý thăm dò của các chuỗi F&B kết hợp nguồn cung thu hái sớm ở vùng thấp và sự điều chỉnh kỹ thuật trên sàn London (LIFFE) giúp mặt bằng giá giữ nhịp ổn định.\n- Cạnh tranh kích cầu đơn hàng quý 4 từ các xưởng rang và cước vận tải tuyến Tây Nguyên – TP.HCM, Hà Nội giảm 3–5% tiếp tục hỗ trợ giá thành phẩm."
+        },
+        {
+          "type": "text",
+          "text": "## Lưu ý nhập hàng cho chủ quán"
+        },
+        {
+          "type": "text",
+          "text": "- Duy trì tồn kho tiêu chuẩn 10–14 ngày (tối đa 15 ngày bán): Vừa tối ưu dòng tiền và chi phí COGS, vừa giữ chất lượng hạt mới rang (degas tốt nhất 7–21 ngày) và hạn chế trượt giá.\n- Theo dõi sát nhịp 24–48 giờ tới: Có thể quan sát thêm 1–2 ngày để đánh giá xu hướng; nếu thị trường kiểm định mốc 160.000 đ/kg không thủng, có thể cân nhắc chốt hợp đồng quý.\n- Không để hụt hàng dịp cuối tuần cao điểm: Luôn ưu tiên đủ nguyên liệu phục vụ ngày đông khách thay vì cố chờ đáy.\n- Ưu tiên xưởng rang có chính sách giá linh hoạt: Chọn đối tác cam kết cố định biên độ lợi nhuận thay vì thả nổi hoàn toàn theo giá sàn.\n\nNguồn tham khảo: Chợ Cà Phê (cập nhật 09:23 ngày 15/12/2026)."
+        }
+      ],
+      "products": []
+    },
+    {
       "id": "tinh-than-tre-da-xay-com-dua-beo-thanh-phoi-sac-",
       "category": "Món Trend",
       "title": "Tinh Than Tre Đá Xay: Cơm dừa béo thanh phối sắc đen – trắng hút mắt (Cost 11.000đ)",
