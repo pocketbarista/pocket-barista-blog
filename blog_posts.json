@@ -2,6 +2,34 @@
   "disclosure": "Liên kết tiếp thị: khi bạn mua sắm qua các kệ hàng gợi ý trong bài, Pocket Barista có thể nhận một khoản hoa hồng nhỏ từ Shopee mà giá bạn trả không thay đổi.",
   "posts": [
     {
+      "id": "tra-loc-phat-tang-gia-tra-olong-va-bot-kem-beo-t",
+      "category": "Tin Tức F&B",
+      "title": "Trà Lộc Phát tăng giá Trà Ôlong và Bột Kem Béo từ 02/01/2027: Chủ quán nên lên đơn trước 31/12",
+      "summary": "Do biến động chi phí nguyên liệu, Trà Lộc Phát điều chỉnh tăng giá Trà Ôlong và Bột Kem Béo Toppingreen từ ngày 02/01/2027 (mức tăng 1.000đ–10.000đ/gói). Đơn đặt trước 31/12/2026 vẫn áp dụng giá hiện hành.",
+      "coverImage": "",
+      "readMinutes": 3,
+      "date": "17/12/2026",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "## Bảng giá mới áp dụng từ 02/01/2027"
+        },
+        {
+          "type": "text",
+          "text": "Theo thông báo ngày 07/12/2026 của Trà Lộc Phát, do biến động chi phí nguyên liệu, giá bán lẻ một số sản phẩm chủ lực sẽ điều chỉnh từ ngày 02/01/2027 (tất cả mức giá đã bao gồm VAT):\n- Trà Ôlong Lộc Phát gói 1kg (12 gói/thùng): 320.000đ tăng lên 330.000đ/gói (+10.000đ)\n- Trà Ôlong Lộc Phát gói 500g (24 gói/thùng): 165.000đ tăng lên 170.000đ/gói (+5.000đ)\n- Bột Kem Béo Toppingreen gói 1kg (12 gói/thùng): 90.000đ tăng lên 95.000đ/gói (+5.000đ)\n- Bột Kem Béo Toppingreen gói 200g (60 gói/thùng): 23.000đ tăng lên 24.000đ/gói (+1.000đ)"
+        },
+        {
+          "type": "text",
+          "text": "## Lưu ý đặt hàng dịp Tết cho chủ quán"
+        },
+        {
+          "type": "text",
+          "text": "- Chốt đơn trước 31/12/2026 để giữ giá cũ: Các đơn hàng đặt trước ngày 31/12/2026 vẫn được áp dụng mức giá hiện hành.\n- Chủ động dự trữ nguyên liệu mùa cao điểm: Các quán, đại lý có kế hoạch chuẩn bị hàng phục vụ dịp Tết Nguyên Đán nên liên hệ lên đơn sớm để tối ưu chi phí COGS.\n- Kênh đặt hàng chính hãng của Trà Lộc Phát: Website tralocphat.com, Shopee (shopee.vn/tralocphat), Fanpage Facebook (facebook.com/tralocphat.vn) hoặc Zalo/SĐT 0938.664.557 – 0938.231.786.\n\nNguồn tham khảo: Trà Lộc Phát (thông báo ngày 07/12/2026)."
+        }
+      ],
+      "products": []
+    },
+    {
       "id": "sua-chua-nep-cam-da-xay-chua-thanh-deo-thom-mon-",
       "category": "Món Trend",
       "title": "Sữa Chua Nếp Cẩm Đá Xay: Chua thanh dẻo thơm, món chốt nhẹ bụng mùa lễ hội",
