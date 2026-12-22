@@ -2,6 +2,50 @@
   "disclosure": "Liên kết tiếp thị: khi bạn mua sắm qua các kệ hàng gợi ý trong bài, Pocket Barista có thể nhận một khoản hoa hồng nhỏ từ Shopee mà giá bạn trả không thay đổi.",
   "posts": [
     {
+      "id": "dinh-luong-khi-nao-thuc-su-can-thiet",
+      "category": "Mẹo Nguyên Liệu",
+      "title": "Định lượng – Khi nào thực sự cần thiết?",
+      "summary": "Nhiều người nhìn các con số 5ml, 10ml hay 15ml thường thấy phiền và nghĩ là \"làm màu\". Thực tế, định lượng không cần thiết trong mọi lúc — nhưng đã mở quán kinh doanh thì đây lại là cách duy nhất để kiểm soát giá vốn và tồn kho.",
+      "coverImage": "",
+      "readMinutes": 3,
+      "date": "22/12/2026",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "## Pha tại nhà: Thích sao pha vậy, không cần quá khắt khe"
+        },
+        {
+          "type": "text",
+          "text": "Khi tự pha một ly cà phê hay trà trái cây uống tại nhà, điều quan trọng nhất là hợp khẩu vị của riêng mình. Hôm nay muốn đậm thêm chút cà phê, ngọt hơn chút sữa hay rót theo cảm giác tay đều rất thoải mái — chẳng cần cân đo từng gram cho mất vui."
+        },
+        {
+          "type": "text",
+          "text": "## Vì sao nhiều người thấy 5–10–15ml \"phiền\" và \"làm màu\"?"
+        },
+        {
+          "type": "text",
+          "text": "Với ai quen pha theo cảm tính, việc đong từng 5ml siro, 10ml nước đường hay 15ml sữa đặc thoạt nhìn khá rườm rà, dễ tạo cảm giác bày vẽ cho có vẻ chuyên nghiệp. Nhưng thực tế những con số nhỏ này không phải để làm màu: chỉ cần chênh vài ml là vị ly nước đã đổi khác, và định lượng giúp ly thứ 100 vẫn ngon y hệt ly đầu tiên để khách quay lại không bị hụt hẫng."
+        },
+        {
+          "type": "text",
+          "text": "## Mở quán (dù chỉ là 1 xe take away): Định lượng là bắt buộc"
+        },
+        {
+          "type": "text",
+          "text": "Khi đã mở bán — dù là quán rộng hay chỉ một xe take away gọn nhẹ — mỗi gram nguyên liệu đều tính thành tiền. Có bảng định lượng rõ ràng giúp chủ quán nắm chắc giá vốn từng ly, kiểm kê tồn kho cuối ngày gọn gàng và dễ bàn giao cho nhân viên làm chuẩn tay hơn."
+        },
+        {
+          "type": "text",
+          "text": "## Bài toán \"2 gram cà phê\" và khoản tăng giá vốn vô hình"
+        },
+        {
+          "type": "text",
+          "text": "Thử nhẩm nhanh một ví dụ rất đời thường: mỗi lần pha cà phê bạn lỡ tay dư nhẹ 2 gram — nhìn bằng mắt thường gần như không nhận ra.\n- Quán bán trung bình 100 ly/ngày: lượng cà phê dư ra đã là 200 gram/ngày.\n- Sau 1 tháng (30 ngày): con số đó âm thầm cộng dồn thành 6 kg cà phê.\nChỉ riêng một món cà phê đã hao hụt tính bằng ký như vậy, chưa kể vài ml sữa, siro hay bột bị rót quá tay mỗi ngày. Đó chính là cách giá vốn đội lên một cách \"vô hình\" khiến cuối tháng bán đông khách nhưng kiểm lại tiền lời vẫn thấy thiếu."
+        }
+      ],
+      "products": []
+    },
+    {
       "id": "tra-loc-phat-tang-gia-tra-olong-va-bot-kem-beo-t",
       "category": "Tin Tức F&B",
       "title": "Trà Lộc Phát tăng giá Trà Ôlong và Bột Kem Béo từ 02/01/2027: Chủ quán nên lên đơn trước 31/12",
