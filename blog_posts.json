@@ -2,6 +2,50 @@
   "disclosure": "Liên kết tiếp thị: khi bạn mua sắm qua các kệ hàng gợi ý trong bài, Pocket Barista có thể nhận một khoản hoa hồng nhỏ từ Shopee mà giá bạn trả không thay đổi.",
   "posts": [
     {
+      "id": "matcha-latte-mat-ong-huong-thao-cold-whisked-beo",
+      "category": "Món Trend",
+      "title": "Matcha Latte Mật Ong Hương Thảo (Cold-Whisked): Béo mịn, thơm dịu cực hút khách",
+      "summary": "Phiên bản Matcha Latte đánh lạnh (cold-whisked) kết hợp siro mật ong hương thảo tự nấu và miếng sáp mật ong trang trí — vị trà đậm, sữa mịn, hậu ngọt thanh thoảng hương thảo rất dễ gây ấn tượng trên menu Món Trend.",
+      "coverImage": "",
+      "readMinutes": 3,
+      "date": "25/12/2026",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "## Điểm thú vị của kiểu pha \"Cold-Whisked\""
+        },
+        {
+          "type": "text",
+          "text": "Khác với cách đánh matcha bằng nước nóng rồi đổ lên sữa, kỹ thuật đánh lạnh (cold-whisked) đánh tan bột matcha trực tiếp với sữa tươi lạnh. Cách này giúp ly nước béo mịn hơn, không bị loãng vị vì thêm nước lọc, đồng thời giữ trọn mùi thơm tươi của matcha khi đi cùng siro mật ong hương thảo dịu nhẹ."
+        },
+        {
+          "type": "text",
+          "text": "## Định lượng nguyên liệu (Đã quy đổi chuẩn quán)"
+        },
+        {
+          "type": "text",
+          "text": "- Mẻ siro mật ong hương thảo (dùng nhiều ly): 120 ml mật ong (1/2 cup) + 120 ml nước lọc (1/2 cup) + 2–3 nhánh hương thảo tươi.\n- Phần pha chế 1 ly: 15 ml siro mật ong hương thảo (1 muỗng canh), 4–5 g bột matcha (2 muỗng cà phê), 200 ml sữa tươi lạnh, đá bi đầy ly.\n- Trang trí (Garnish): 1 miếng sáp mật ong xiên que đặt ngang miệng ly (có thể điểm thêm 1 nhánh hương thảo nhỏ)."
+        },
+        {
+          "type": "text",
+          "text": "## Các bước nấu siro & pha chế"
+        },
+        {
+          "type": "text",
+          "text": "1. Nấu siro mật ong hương thảo: Cho 120 ml mật ong, 120 ml nước lọc và 2–3 nhánh hương thảo vào nồi. Đun lửa vừa cho mật ong tan hết, sau đó hạ lửa nhỏ đun liu riu thêm 10 phút cho tinh dầu hương thảo tiết ra rồi tắt bếp, vớt bỏ nhánh hương thảo và để nguội.\n2. Tạo nền siro & đá: Rót 15 ml siro mật ong hương thảo xuống đáy ly, thêm đá bi đầy ly.\n3. Đánh lạnh matcha với sữa: Rây 4–5 g bột matcha vào chén (hoặc bình lắc), cho 200 ml sữa tươi lạnh vào đánh mạnh tay bằng chổi chasen hoặc máy đánh bọt đến khi matcha tan mịn hoàn toàn và nổi lớp bọt xanh mượt.\n4. Lên ly & hoàn thiện: Rót hỗn hợp matcha sữa lạnh lên trên ly đá có sẵn siro, gác que xiên miếng sáp mật ong lên miệng ly rồi phục vụ ngay."
+        },
+        {
+          "type": "text",
+          "text": "## Mẹo nhỏ cho quầy bar"
+        },
+        {
+          "type": "text",
+          "text": "- Bảo quản mẻ siro mật ong hương thảo trong chai thủy tinh kín ở ngăn mát tủ lạnh, dùng ngon nhất trong 5–7 ngày để giữ trọn mùi thơm tươi của thảo mộc.\n- Luôn rây bột matcha trước khi đánh lạnh với sữa để tránh vón cục; nếu chạy giờ cao điểm, có thể dùng ca đánh bọt cầm tay hoặc bình shaker lắc mạnh với ít đá để ra món nhanh hơn.\n\nNguồn công thức gốc: 1998.homecafe."
+        }
+      ],
+      "products": []
+    },
+    {
       "id": "dinh-luong-khi-nao-thuc-su-can-thiet",
       "category": "Mẹo Nguyên Liệu",
       "title": "Định lượng – Khi nào thực sự cần thiết?",
